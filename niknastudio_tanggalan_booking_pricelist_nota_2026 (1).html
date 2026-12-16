@@ -1,0 +1,3880 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NIKNA STUDIO — Tanggalan, Booking, Pricelist & Nota 2026</title>
+
+  <!-- Pengaturan Khusus iPhone & Android Web App -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NIKNA STUDIO" />
+  <meta name="theme-color" content="#631829" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f4;
+      --surface: #ffffff;
+      --surface-soft: #fdf9f7;
+      --primary: #7e414a;
+      --primary-dark: #631829;
+      --primary-light: #f6e8ea;
+      --accent: #b8895a;
+      --accent-light: #f8f1e9;
+      --team: #2b579a;
+      --team-dark: #1e3f73;
+      --team-light: #eaf1fc;
+      --both: #6b46c1;
+      --pricelist: #1f7a5c;
+      --pricelist-light: #e7f6f0;
+      --setting: #4a5568;
+      --setting-light: #edf2f7;
+      --text: #2a2123;
+      --text-muted: #6e5f63;
+      --border: #eadcd8;
+      --success: #257953;
+      --success-bg: #eaf7f0;
+      --warning: #9c6514;
+      --warning-bg: #fef6e7;
+      --danger: #b83b48;
+      --danger-bg: #fdecef;
+      --shadow: 0 8px 24px rgba(99, 24, 41, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 40px);
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #631829 0%, #7e414a 60%, #b8895a 100%);
+      color: #fff;
+      padding: calc(env(safe-area-inset-top, 14px) + 12px) 16px 14px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(99, 24, 41, 0.22);
+      position: relative;
+    }
+
+    .topbar h1 { font-family: 'Playfair Display', serif; font-size: 1.42rem; letter-spacing: 1.4px; }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .sync-badge:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .container { max-width: 1040px; margin: 12px auto 0; padding: 0 14px; }
+
+    /* ==================== 1. TASKBAR 4 ICON DI ATAS TANGGALAN ==================== */
+    .taskbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .task-icon-btn {
+      background: var(--surface-soft);
+      border: 1.5px solid transparent;
+      border-radius: 13px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.16s ease;
+    }
+
+    .task-icon-btn .ico { font-size: 1.38rem; line-height: 1.1; }
+    .task-icon-btn .lbl { font-size: 0.69rem; font-weight: 700; color: var(--text-muted); }
+
+    .task-icon-btn:active { transform: scale(0.95); }
+    .task-icon-btn.active-booking { background: var(--primary-light); border-color: var(--primary); }
+    .task-icon-btn.active-booking .lbl { color: var(--primary-dark); }
+    .task-icon-btn.active-job { background: var(--team-light); border-color: var(--team); }
+    .task-icon-btn.active-job .lbl { color: var(--team-dark); }
+    .task-icon-btn.active-pricelist { background: var(--pricelist-light); border-color: var(--pricelist); }
+    .task-icon-btn.active-pricelist .lbl { color: var(--pricelist); }
+    .task-icon-btn.active-settings { background: var(--setting-light); border-color: var(--setting); }
+    .task-icon-btn.active-settings .lbl { color: var(--setting); }
+
+    /* ==================== BANNER PENGINGAT HARI INI & BESOK ==================== */
+    .upcoming-alert {
+      background: linear-gradient(135deg, #fff8eb 0%, #fff2df 100%);
+      border: 1.5px solid #ebc996;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .upcoming-alert-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #7c4d0b;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upcoming-item {
+      font-size: 0.8rem;
+      color: #4f3208;
+      padding: 5px 0;
+      border-top: 1px dashed #e6c695;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .upcoming-item:first-of-type { border-top: none; padding-top: 2px; }
+
+    /* ==================== 2. TANGGALAN UTAMA ==================== */
+    .calendar-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .cal-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-month-nav { display: flex; align-items: center; gap: 8px; }
+    .cal-month-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--primary-dark); min-width: 155px; text-align: center; }
+
+    .cal-nav-btn {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .cal-grid-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .cal-grid-header div:first-child { color: var(--danger); }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      max-height: 56px;
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .cal-cell:hover { border-color: var(--primary); }
+    .cal-cell.empty { background: transparent; border: 1px dashed #efe5e2; cursor: default; pointer-events: none; }
+
+    .cal-day-num {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cal-cell.sunday .cal-day-num { color: var(--danger); }
+
+    .cal-cell.mark-pribadi {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .cal-cell.mark-pribadi .cal-day-num { color: #fff; }
+
+    .cal-cell.mark-team {
+      background: var(--team);
+      border-color: var(--team-dark);
+      color: #fff;
+    }
+    .cal-cell.mark-team .cal-day-num { color: #fff; }
+
+    .cal-cell.mark-both {
+      background: linear-gradient(135deg, var(--primary-dark) 50%, var(--team) 50%);
+      border-color: var(--both);
+      color: #fff;
+    }
+    .cal-cell.mark-both .cal-day-num { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+
+    .cal-cell.is-today::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cal-cell.mark-pribadi.is-today::after,
+    .cal-cell.mark-team.is-today::after,
+    .cal-cell.mark-both.is-today::after {
+      background: #fff;
+    }
+
+    .cal-cell.selected {
+      outline: 3px solid #2a2123;
+      outline-offset: 1px;
+      transform: scale(1.03);
+    }
+
+    .cal-legend-bottom {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 16px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .swatch-pribadi { background: var(--primary-dark); }
+    .swatch-team { background: var(--team); }
+    .swatch-both { background: linear-gradient(135deg, var(--primary-dark) 50%, var(--team) 50%); }
+    .swatch-today { background: var(--surface-soft); border: 1.5px solid var(--border); position: relative; }
+    .swatch-today::after { content: ""; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+    /* ==================== DRAWER SECTION ==================== */
+    .drawer-section { display: none; margin-bottom: 16px; animation: fadeIn 0.2s ease; }
+    .drawer-section.open { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card.team-card { border-color: #bfd3f2; }
+    .card.pricelist-card { border-color: #b7e4d3; }
+    .card.settings-card { border-color: #cbd5e0; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.12rem; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.79rem; font-weight: 600; color: var(--text-muted); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--surface-soft);
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-dark); background: #fff; }
+    textarea { resize: vertical; min-height: 58px; }
+
+    .reminder-setting-box {
+      background: #fff9ef;
+      border: 1.5px dashed #e2be84;
+      border-radius: 12px;
+      padding: 11px;
+    }
+    .reminder-setting-box label { color: #7c4d0b; display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); }
+    .btn-team { background: var(--team); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-dark { background: #2d3748; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 1.5px solid var(--primary-dark); }
+    .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-accent-soft { background: var(--accent-light); color: #7a5229; border: 1px solid #e2c5a6; }
+    .btn-warning-soft { background: var(--warning-bg); color: var(--warning); border: 1px solid #f0d49c; }
+    .btn-danger-soft { background: var(--danger-bg); color: var(--danger); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-wa { background: #1f8b4c; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+
+    /* ==================== PENGATURAN RINGKAS BERBASIS OPSI ==================== */
+    .settings-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) {
+      .settings-menu-grid { grid-template-columns: 1fr; }
+    }
+
+    .setting-opt-btn {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .setting-opt-btn strong { font-size: 0.85rem; color: var(--text); display: block; }
+    .setting-opt-btn small { font-size: 0.73rem; color: var(--text-muted); }
+    .setting-opt-btn.active {
+      background: var(--setting-light);
+      border-color: var(--setting);
+    }
+
+    .setting-panel {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    .setting-panel.open { display: block; }
+
+    .sync-id-box {
+      background: #fff;
+      border: 1.5px dashed var(--primary-dark);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* ==================== PRICELIST PILAHAN ==================== */
+    .pl-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .pl-cat-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pl-cat-pill.active {
+      background: var(--pricelist);
+      color: #fff;
+      border-color: var(--pricelist);
+    }
+
+    .pl-group-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin: 14px 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .pl-group-header:first-child { margin-top: 2px; }
+
+    .pl-item-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pl-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pl-item-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .pl-item-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--pricelist);
+      white-space: nowrap;
+      background: var(--pricelist-light);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .pl-item-include {
+      font-size: 0.78rem;
+      color: #5e4429;
+      background: var(--accent-light);
+      border: 1px dashed #dfc2a3;
+      border-radius: 9px;
+      padding: 7px 10px;
+      line-height: 1.45;
+    }
+
+    .pl-item-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price-edit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+    .price-edit-info { flex: 1; min-width: 170px; }
+    .price-edit-info strong { display: block; font-size: 0.84rem; }
+    .price-edit-info small { color: var(--text-muted); font-size: 0.72rem; }
+    .price-edit-controls { display: flex; align-items: center; gap: 6px; }
+    .price-edit-controls input { width: 120px; padding: 6px 9px; font-size: 15px; font-weight: 600; }
+
+    /* ==================== BOOKING + NOTA LAYOUT ==================== */
+    .grid-booking-nota { display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 18px; align-items: start; }
+    @media (max-width: 880px) { .grid-booking-nota { grid-template-columns: 1fr; } }
+
+    .picker-row { display: flex; gap: 8px; margin-bottom: 8px; }
+    .picker-row select { flex: 1; }
+    .picker-row input[type="number"] { width: 68px; text-align: center; }
+    @media (max-width: 560px) { .picker-row { flex-wrap: wrap; } .picker-row select { width: 100%; flex: 1 1 100%; } }
+
+    .item-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .item-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .item-pill.kurangan { background: var(--danger-bg); border-color: #f5c6cd; }
+    .item-pill-info strong { display: block; }
+    .item-pill-info small { color: var(--text-muted); font-size: 0.75rem; }
+    .item-pill-actions { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 5px;
+    }
+    .qty-control button { border: none; background: none; font-weight: 700; color: var(--primary-dark); cursor: pointer; width: 22px; height: 22px; font-size: 1rem; }
+    .remove-btn { background: none; border: none; color: var(--danger); font-size: 1.15rem; cursor: pointer; padding: 2px 6px; }
+
+    .include-hint {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-light);
+      border: 1px dashed var(--accent);
+      font-size: 0.8rem;
+      color: #5e4429;
+      line-height: 1.45;
+    }
+
+    .booking-include-tag {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--accent-light);
+      border: 1px dashed #dfc2a3;
+      font-size: 0.78rem;
+      color: #5e4429;
+      line-height: 1.4;
+    }
+
+    .rule-banner {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #6b450d;
+      margin-bottom: 10px;
+    }
+
+    .nota-box { background: #fff; border: 2px solid var(--border); border-radius: 16px; padding: 18px 16px; }
+    .nota-brand { text-align: center; border-bottom: 2px dashed var(--border); padding-bottom: 11px; margin-bottom: 11px; }
+    .nota-brand h2 { font-family: 'Playfair Display', serif; font-size: 1.32rem; color: var(--primary-dark); letter-spacing: 1.2px; }
+    .nota-brand span { font-size: 0.74rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; }
+
+    .nota-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 11px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nota-meta div span { color: var(--text-muted); display: block; font-size: 0.71rem; }
+
+    .nota-section-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--primary-dark); margin: 9px 0 4px; }
+    .nota-section-title.minus { color: var(--danger); }
+
+    .nota-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 0.83rem; padding: 3px 0; }
+    .nota-line.minus-line { color: var(--danger); }
+    .nota-empty { font-size: 0.79rem; color: var(--text-muted); font-style: italic; }
+
+    .nota-totals { margin-top: 11px; padding-top: 9px; border-top: 2px dashed var(--border); display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; }
+    .nota-total-row { display: flex; justify-content: space-between; }
+
+    .nota-grand-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .nota-sisa {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--success-bg);
+      color: var(--success);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .nota-sisa.unpaid { background: var(--warning-bg); color: var(--warning); }
+
+    /* ==================== DAFTAR JADWAL ==================== */
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--primary-dark); color: #fff; border-color: var(--primary-dark); }
+
+    .booking-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .booking-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-dark);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .booking-item.team { border-left-color: var(--team); }
+    .booking-item.past-item { opacity: 0.78; border-left-color: #9ca3af; }
+
+    .booking-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+
+    .booking-date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+    .booking-item.team .booking-date-badge { background: var(--team-light); color: var(--team-dark); }
+
+    .tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .tag-pribadi { background: var(--primary-light); color: var(--primary-dark); }
+    .tag-team { background: var(--team-light); color: var(--team-dark); }
+    .tag-lunas { background: var(--success-bg); color: var(--success); }
+    .tag-dp { background: var(--warning-bg); color: var(--warning); }
+
+    .team-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .info-chip { background: #f3f6fb; border: 1px solid #d5e2f7; color: var(--team-dark); font-size: 0.75rem; font-weight: 600; padding: 4px 8px; border-radius: 8px; }
+
+    .booking-meta-text { font-size: 0.84rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 3px; }
+
+    .booking-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ==================== MODAL NOTA & ALARM ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 20, 22, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .alarm-preview-box {
+      background: #fff9ef;
+      border: 1.5px solid #ebc996;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.83rem;
+      white-space: pre-line;
+      margin: 12px 0;
+      color: #4f3208;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 16px) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #2a2123;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1100;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #modal-nota-printable, #modal-nota-printable * { visibility: visible; }
+      #modal-nota-printable { position: fixed; left: 0; top: 0; width: 100%; border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>✨ NIKNASTUDIO ✨</h1>
+    <button type="button" class="sync-badge" id="topbar-sync-badge" onclick="openDrawer('settings'); openSettingPanel('sync');">
+      ⚠️ Belum Terhubung Google Sheets
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. TASKBAR 4 ICON DI ATAS TANGGALAN ==================== -->
+    <nav class="taskbar" aria-label="Menu Utama">
+      <button type="button" class="task-icon-btn" id="btn-dock-booking" onclick="toggleDrawer('booking')" title="Masukin Bookingan & Nota">
+        <span class="ico">📅</span>
+        <span class="lbl">Booking</span>
+      </button>
+      <button type="button" class="task-icon-btn" id="btn-dock-job" onclick="toggleDrawer('job')" title="Masukin Job Team">
+        <span class="ico">👥</span>
+        <span class="lbl">Job Team</span>
+      </button>
+      <button type="button" class="task-icon-btn" id="btn-dock-pricelist" onclick="toggleDrawer('pricelist')" title="Pricelist Terpilah">
+        <span class="ico">💰</span>
+        <span class="lbl">Pricelist</span>
+      </button>
+      <button type="button" class="task-icon-btn" id="btn-dock-settings" onclick="toggleDrawer('settings')" title="Pengaturan & Backup">
+        <span class="ico">⚙️</span>
+        <span class="lbl">Pengaturan</span>
+      </button>
+    </nav>
+
+    <!-- ==================== DRAWER A: MASUKIN BOOKINGAN + NOTA OTOMATIS ==================== -->
+    <section id="drawer-booking" class="drawer-section">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="booking-form-title">📅 Masukin Bookingan & Nota</h3>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-danger-soft" onclick="resetBookingForm()">Reset</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="closeAllDrawers()">✕</button>
+          </div>
+        </div>
+
+        <input type="hidden" id="edit-booking-id">
+
+        <div class="grid-booking-nota">
+          <!-- KOLOM KIRI: INPUT BOOKINGAN -->
+          <div>
+            <div class="form-grid" style="margin-bottom: 14px;">
+              <div class="form-group">
+                <label>Tanggal Acara *</label>
+                <input type="date" id="bk-date" oninput="renderLiveBookingNota()">
+              </div>
+
+              <div class="form-group">
+                <label>Jam Mulai / Standby *</label>
+                <input type="time" id="bk-time" value="05:00" oninput="renderLiveBookingNota()">
+              </div>
+
+              <div class="form-group full">
+                <label>Nama Customer / Pengantin *</label>
+                <input type="text" id="bk-name" placeholder="Ketik nama customer / pengantin" oninput="renderLiveBookingNota()">
+              </div>
+
+              <div class="form-group full">
+                <label>Alamat Lengkap Lokasi *</label>
+                <textarea id="bk-address" placeholder="Ketik dusun, desa, kecamatan, kabupaten" oninput="renderLiveBookingNota()"></textarea>
+              </div>
+            </div>
+
+            <!-- 1. Paket / Layanan Utama + Include -->
+            <div style="margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+              <label style="display:block; margin-bottom:6px; color:var(--primary-dark);">1️⃣ Paket / Layanan Utama yang Diambil *</label>
+              <div class="picker-row">
+                <select id="bk-paket-select" onchange="onBkPaketChange()"></select>
+                <input type="number" id="bk-qty-paket" value="1" min="1">
+                <button type="button" class="btn btn-primary" onclick="addBkPaketItem()">+ Tambah</button>
+              </div>
+              <div id="bk-paket-list" class="item-list"></div>
+              <div id="bk-include-info" class="include-hint" style="display:none;"></div>
+            </div>
+
+            <!-- 2. Layanan Tambahan / Sewa (+) -->
+            <div style="margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+              <label style="display:block; margin-bottom:6px; color:var(--primary-dark);">2️⃣ Layanan Tambahan / Sewa (+)</label>
+              <div class="picker-row">
+                <select id="bk-tambahan-select"></select>
+                <input type="number" id="bk-qty-tambahan" value="1" min="1">
+                <button type="button" class="btn btn-accent" onclick="addBkTambahanItem()">+ Tambah</button>
+              </div>
+
+              <div class="form-grid" style="margin-top: 6px;">
+                <div class="form-group">
+                  <label>Tambahan Lainnya (Opsional)</label>
+                  <input type="text" id="bk-custom-add-name" placeholder="Misal: Sewa Selop">
+                </div>
+                <div class="form-group">
+                  <label>Harga (Rp)</label>
+                  <div style="display:flex; gap:6px;">
+                    <input type="number" id="bk-custom-add-price" placeholder="100000" min="0" step="5000">
+                    <button type="button" class="btn btn-soft" onclick="addBkCustomTambahan()">+</button>
+                  </div>
+                </div>
+                <div class="form-group full">
+                  <label>🚗 Biaya Transport (Rp)</label>
+                  <input type="number" id="bk-transport" value="0" min="0" step="5000" oninput="renderLiveBookingNota()">
+                </div>
+              </div>
+              <div id="bk-tambahan-list" class="item-list"></div>
+            </div>
+
+            <!-- 3. Kurangan / Batal Include Paket (Otomatis Potong 20%) -->
+            <div style="margin-bottom: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+              <label style="display:block; margin-bottom:6px; color:var(--danger);">3️⃣ Kurangan / Batal Include Paket (Otomatis Potong 20%)</label>
+              <div class="rule-banner">
+                <strong>Aturan Potong 20%:</strong> Batal 1 item include (misal Rp 500.000) dipotong 20% → mengurangi nota <strong>Rp 400.000</strong>.
+              </div>
+              <div class="picker-row">
+                <select id="bk-kurangan-select"></select>
+                <input type="number" id="bk-qty-kurangan" value="1" min="1">
+                <button type="button" class="btn btn-danger-soft" onclick="addBkKuranganItem()">- Kurangi</button>
+              </div>
+
+              <div class="form-grid" style="margin-top: 6px;">
+                <div class="form-group">
+                  <label>Batal Include Lainnya</label>
+                  <input type="text" id="bk-custom-kurang-name" placeholder="Misal: Tanpa 1 kebaya ibu">
+                </div>
+                <div class="form-group">
+                  <label>Harga Awal (Potong 20%)</label>
+                  <div style="display:flex; gap:6px;">
+                    <input type="number" id="bk-custom-kurang-price" placeholder="500000" min="0" step="5000">
+                    <button type="button" class="btn btn-danger-soft" onclick="addBkCustomKurangan()">-</button>
+                  </div>
+                </div>
+              </div>
+              <div id="bk-kurangan-list" class="item-list"></div>
+            </div>
+
+            <!-- DP, Catatan & Alarm -->
+            <div class="form-grid" style="padding-top: 12px; border-top: 1px solid var(--border);">
+              <div class="form-group">
+                <label>DP / Sudah Dibayar (Rp)</label>
+                <input type="number" id="bk-dp" value="0" min="0" step="10000" oninput="renderLiveBookingNota()">
+              </div>
+
+              <div class="form-group">
+                <label>Catatan (Pilihan)</label>
+                <select id="bk-notes-select" onchange="renderLiveBookingNota()">
+                  <option value="">Tidak ada catatan</option>
+                  <option value="Adat Solo Putri + Melati asli">Adat Solo Putri + Melati asli</option>
+                  <option value="Adat Sunda Siger + Melati asli">Adat Sunda Siger + Melati asli</option>
+                  <option value="Tema Modern / Mahkota">Tema Modern / Mahkota</option>
+                  <option value="Hijab Do">Hijab Do</option>
+                  <option value="Pelunasan H-3 acara">Pelunasan H-3 acara</option>
+                  <option value="Pelunasan hari H">Pelunasan hari H</option>
+                </select>
+              </div>
+
+              <div class="form-group full reminder-setting-box">
+                <label>🔔 Pasang Pengingat / Alarm Kalender HP</label>
+                <select id="bk-reminder">
+                  <option value="h1_2h">🔔 Pasang Alarm (H-1 & 2 Jam Sebelum Standby)</option>
+                  <option value="h1_1h">🔔 Pasang Alarm (H-1 & 1 Jam Sebelum Standby)</option>
+                  <option value="1h_30m">🔔 Pasang Alarm (1 Jam & 30 Menit Sebelum)</option>
+                  <option value="none">Tanpa Pengingat Kalender</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: PRATINJAU NOTA OTOMATIS + TOMBOL SIMPAN -->
+          <div>
+            <div class="nota-box">
+              <div class="nota-brand">
+                <h2>NIKNA STUDIO</h2>
+                <span>Nota Booking &bull; Makeup &bull; Henna Art</span>
+              </div>
+
+              <div class="nota-meta">
+                <div>
+                  <span>Customer</span>
+                  <strong id="live-cust-name">-</strong>
+                </div>
+                <div>
+                  <span>Tanggal & Jam</span>
+                  <strong id="live-cust-datetime">-</strong>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                  <span>Lokasi Acara</span>
+                  <strong id="live-cust-address">-</strong>
+                </div>
+              </div>
+
+              <div class="nota-section-title">Paket / Layanan Diambil</div>
+              <div id="live-paket-rows"></div>
+
+              <div class="nota-section-title">Tambahan & Sewa (+)</div>
+              <div id="live-tambahan-rows"></div>
+
+              <div class="nota-section-title minus">Kurangan / Batal Include (-)</div>
+              <div id="live-kurangan-rows"></div>
+
+              <div class="nota-totals">
+                <div class="nota-total-row">
+                  <span>Subtotal Paket</span>
+                  <span id="live-sum-paket">Rp 0</span>
+                </div>
+                <div class="nota-total-row">
+                  <span>Tambahan + Transport</span>
+                  <span id="live-sum-tambahan">Rp 0</span>
+                </div>
+                <div class="nota-total-row" style="color: var(--danger);">
+                  <span>Kurangan (potong 20%)</span>
+                  <span id="live-sum-kurangan">- Rp 0</span>
+                </div>
+
+                <div class="nota-grand-total">
+                  <span>TOTAL BAYAR</span>
+                  <span id="live-sum-grand">Rp 0</span>
+                </div>
+
+                <div class="nota-total-row" style="margin-top: 4px;">
+                  <span>DP / Sudah Dibayar</span>
+                  <span id="live-sum-dp">Rp 0</span>
+                </div>
+
+                <div class="nota-sisa unpaid" id="live-sisa-box">
+                  <span id="live-sisa-label">SISA PELUNASAN</span>
+                  <span id="live-sum-sisa">Rp 0</span>
+                </div>
+
+                <div id="live-nota-notes" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="width:100%; margin-top:12px; padding:13px; font-size:0.95rem;" onclick="saveBookingPribadi()">
+              💾 Simpan Booking & Buat Nota Siap Kirim
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DRAWER B: MASUKIN JOB (AKU JADI TEAM) ==================== -->
+    <section id="drawer-job" class="drawer-section">
+      <div class="card team-card">
+        <div class="card-header">
+          <h3 class="card-title" style="color: var(--team-dark);" id="job-form-title">👥 Masukin Job (Aku Jadi Team)</h3>
+          <button type="button" class="btn btn-sm btn-soft" onclick="closeAllDrawers()">✕</button>
+        </div>
+
+        <input type="hidden" id="edit-job-id">
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tanggal Acara *</label>
+            <input type="date" id="tm-date">
+          </div>
+
+          <div class="form-group">
+            <label>Jam Standby / Mulai *</label>
+            <input type="time" id="tm-time">
+          </div>
+
+          <div class="form-group">
+            <label>Ikut Siapa (MUA / WO / Leader) *</label>
+            <input type="text" id="tm-leader" placeholder="Nama MUA / WO">
+          </div>
+
+          <div class="form-group">
+            <label>Job Apa *</label>
+            <select id="tm-job-select">
+              <option value="Wedding">Wedding</option>
+              <option value="Akad Nikah">Akad Nikah</option>
+              <option value="Wisuda">Wisuda</option>
+              <option value="Bridesmaid / Among Tamu">Bridesmaid / Among Tamu</option>
+              <option value="Engagement / Lamaran">Engagement / Lamaran</option>
+              <option value="Maternity / Prewed">Maternity / Prewed</option>
+              <option value="Karnaval / Tari">Karnaval / Tari</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Rias / Henna / Dua-duanya *</label>
+            <select id="tm-role" onchange="toggleHennaColor()">
+              <option value="Rias">💄 Rias Saja</option>
+              <option value="Henna">🌿 Henna Saja</option>
+              <option value="Dua-duanya (Rias & Henna)">✨ Dua-duanya (Rias & Henna)</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="tm-henna-color-group" style="display:none;">
+            <label>Kalau Henna Warnanya Apa?</label>
+            <select id="tm-henna-color">
+              <option value="Maroon">Maroon</option>
+              <option value="Merah">Merah</option>
+              <option value="Hitam">Hitam</option>
+              <option value="White Henna (Putih)">White Henna (Putih)</option>
+              <option value="Natural / Coklat">Natural / Coklat</option>
+              <option value="Sesuai Request">Sesuai Request</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Bawa Alat Nggak? *</label>
+            <select id="tm-tools">
+              <option value="Bawa Alat Lengkap">🧳 Bawa Alat Lengkap</option>
+              <option value="Bawa Alat Sebagian">👜 Bawa Alat Sebagian</option>
+              <option value="Tidak Bawa Alat (Disediakan)">🚫 Tidak Bawa Alat (Disediakan)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Bareng atau Berangkat Sendiri? *</label>
+            <select id="tm-transport">
+              <option value="Bareng (Titik Kumpul / Dijemput)">🚗 Bareng (Titik Kumpul / Dijemput)</option>
+              <option value="Berangkat Sendiri ke Lokasi">🛵 Berangkat Sendiri ke Lokasi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Dresscode Apa / Bebas? *</label>
+            <select id="tm-dresscode-type" onchange="toggleDresscodeInput()">
+              <option value="Bebas / Rapi">👕 Bebas / Rapi</option>
+              <option value="Dresscode Hitam">🖤 Dresscode Hitam</option>
+              <option value="Dresscode Putih">🤍 Dresscode Putih</option>
+              <option value="Dresscode Cream / Coklat">🤎 Dresscode Cream / Coklat</option>
+              <option value="Dresscode Tertentu">👗 Warna Lainnya...</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="tm-dresscode-detail-group" style="display:none;">
+            <label>Warna Dresscode</label>
+            <input type="text" id="tm-dresscode-detail" placeholder="Contoh: Navy / Sage">
+          </div>
+
+          <div class="form-group full">
+            <label>Alamat / Lokasi Acara *</label>
+            <textarea id="tm-address" placeholder="Alamat lengkap lokasi acara atau titik kumpul"></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Catatan</label>
+            <select id="tm-notes-select">
+              <option value="">Tidak ada catatan</option>
+              <option value="Standby tepat waktu">Standby tepat waktu</option>
+              <option value="Kumpul di rumah leader dulu">Kumpul di rumah leader dulu</option>
+              <option value="Langsung ke lokasi acara">Langsung ke lokasi acara</option>
+            </select>
+          </div>
+
+          <div class="form-group full reminder-setting-box">
+            <label>🔔 Pasang Pengingat / Alarm Kalender HP</label>
+            <select id="tm-reminder">
+              <option value="h1_2h">🔔 Pasang Alarm (H-1 & 2 Jam Sebelum Standby)</option>
+              <option value="h1_1h">🔔 Pasang Alarm (H-1 & 1 Jam Sebelum Standby)</option>
+              <option value="1h_30m">🔔 Pasang Alarm (1 Jam & 30 Menit Sebelum)</option>
+              <option value="none">Tanpa Pengingat Kalender</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <button type="button" class="btn btn-team" style="width:100%;" onclick="saveJobTeam()">💾 Simpan Job + Pasang Pengingat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DRAWER D: PRICELIST TERPILAH (SIAP KIRIM KE CLIENT) ==================== -->
+    <section id="drawer-pricelist" class="drawer-section">
+      <div class="card pricelist-card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title" style="color: var(--pricelist);">💰 Pricelist Terpilah NIKNA STUDIO</h3>
+            <small style="color: var(--text-muted); font-size: 0.77rem;">Pilih kategori layanan yang ditanyakan client, lalu kirim WA atau masukkan ke booking.</small>
+          </div>
+          <button type="button" class="btn btn-sm btn-soft" onclick="closeAllDrawers()">✕</button>
+        </div>
+
+        <!-- Filter Kategori Pilahan -->
+        <div class="pl-cat-pills" id="pl-category-pills">
+          <button type="button" class="pl-cat-pill active" onclick="setPricelistCategory('pengantin', this)">👰 Makeup Pengantin</button>
+          <button type="button" class="pl-cat-pill" onclick="setPricelistCategory('henna', this)">🌿 Henna Art</button>
+          <button type="button" class="pl-cat-pill" onclick="setPricelistCategory('reguler', this)">💄 Reguler & Wisuda</button>
+          <button type="button" class="pl-cat-pill" onclick="setPricelistCategory('alacarte_tambahan', this)">✨ Ala Carte & Tambahan</button>
+          <button type="button" class="pl-cat-pill" onclick="setPricelistCategory('all', this)">📋 Semua Daftar</button>
+        </div>
+
+        <!-- Cari + Tombol Kirim Pricelist Kategori Ini ke WA -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input type="text" id="pl-search" placeholder="🔍 Cari nama paket / fasilitas..." style="flex:1; min-width:200px;" oninput="renderPricelistView()">
+          <a id="pl-wa-send-btn" href="#" target="_blank" rel="noopener" class="btn btn-wa">📲 Kirim Pricelist ke WA</a>
+          <button type="button" class="btn btn-outline" onclick="copyCurrentPricelistWA()">📋 Salin Pricelist</button>
+        </div>
+
+        <div id="pricelist-items-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DRAWER C: PENGATURAN, BACKUP & PINDAH DEVICE ==================== -->
+    <section id="drawer-settings" class="drawer-section">
+      <div class="card settings-card">
+        <div class="card-header">
+          <h3 class="card-title" style="color: #1a202c;">⚙️ Pengaturan</h3>
+          <button class="btn btn-sm btn-soft" onclick="closeAllDrawers()">✕</button>
+        </div>
+
+        <div class="settings-menu-grid">
+          <button class="setting-opt-btn" id="opt-btn-sync" onclick="openSettingPanel('sync')">
+            <div>
+              <strong>📊 Google Sheets Sync</strong>
+              <small>Simpan ke akun niknastudio</small>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button class="setting-opt-btn" id="opt-btn-email" onclick="openSettingPanel('email')">
+            <div>
+              <strong>📧 Backup Email</strong>
+              <small>Cadangan ke email</small>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button class="setting-opt-btn" id="opt-btn-add" onclick="openSettingPanel('add')">
+            <div>
+              <strong>➕ Tambah Paket/Harga</strong>
+              <small>Menu & tarif baru</small>
+            </div>
+            <span>›</span>
+          </button>
+
+          <button class="setting-opt-btn" id="opt-btn-edit" onclick="openSettingPanel('edit')">
+            <div>
+              <strong>✏️ Ubah / Hapus Harga</strong>
+              <small>Edit & bersih jadwal lama</small>
+            </div>
+            <span>›</span>
+          </button>
+        </div>
+
+        <!-- SUB-PANEL 0: KONEKSI GOOGLE SHEETS (AKUN NIKNASTUDIO) -->
+        <div class="setting-panel" id="setting-panel-sync">
+          <div class="sync-id-box">
+            <div style="font-size:0.84rem; font-weight:700; color:var(--primary-dark);">📊 Status Koneksi Google Sheets (niknastudio)</div>
+            <div id="sync-detail-status" style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">Tempel URL Web App Google Apps Script dari akun Google niknastudio di bawah ini.</div>
+
+            <div class="form-group" style="margin-top:10px;">
+              <label>URL Web App Google Apps Script (<code>https://script.google.com/macros/s/.../exec</code>)</label>
+              <input type="url" id="gsheet-url-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+            </div>
+
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="saveAndLoadGoogleSheets()">💾 Simpan &amp; Muat dari Sheets</button>
+              <button type="button" class="btn btn-sm btn-success" onclick="forcePushGoogleSheets()">⬆️ Kirim Semua Data ke Sheets</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="toggleSheetsGuide()">📖 Panduan Pasang</button>
+            </div>
+          </div>
+
+          <div id="gsheets-guide-box" style="display:none; background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.78rem; color:var(--text); line-height:1.55;">
+            <strong>Langkah 1x Setup di Akun Google niknastudio:</strong>
+            <ol style="padding-left:18px; margin-top:4px; display:flex; flex-direction:column; gap:4px;">
+              <li>Login ke Google Drive / Google Sheets menggunakan email <strong>niknastudio</strong>, lalu buat Spreadsheet baru (misal beri nama <em>Database NIKNASTUDIO</em>).</li>
+              <li>Klik menu <strong>Ekstensi (Extensions) &rarr; Apps Script</strong>.</li>
+              <li>Hapus kode bawaan, tempel kode <code>Code.gs</code>, lalu klik ikon <strong>Simpan (Save)</strong>.</li>
+              <li>Klik tombol biru <strong>Terapkan (Deploy) &rarr; Deployment baru (New deployment)</strong>.</li>
+              <li>Pilih jenis <strong>Aplikasi Web (Web app)</strong> &rarr; Jalankan sebagai: <strong>Saya (Me / niknastudio)</strong> &rarr; Yang memiliki akses: <strong>Siapa saja (Anyone)</strong> &rarr; klik <strong>Terapkan</strong> &amp; izinkan akses.</li>
+              <li>Salin <strong>URL Aplikasi Web</strong> yang berakhiran <code>/exec</code>, lalu tempel di kolom atas (atau isi ke variabel <code>DEFAULT_GOOGLE_SCRIPT_URL</code> di dalam <code>index.html</code> sebelum di-upload ke GitHub agar otomatis terhubung di semua HP/laptop).</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 1: BACKUP & RESTORE VIA EMAIL -->
+        <div class="setting-panel" id="setting-panel-email">
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label>Alamat Email Backup</label>
+            <div style="display:flex; gap:6px;">
+              <input type="email" id="backup-email-input" placeholder="niknastudio@gmail.com">
+              <button type="button" class="btn btn-dark" onclick="saveBackupEmail()">Simpan</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 12px;">
+            <button type="button" class="btn btn-primary" onclick="sendBackupToEmail()">📧 Kirim Backup ke Email</button>
+            <button type="button" class="btn btn-outline" onclick="copyBackupCode()">📋 Salin Teks</button>
+          </div>
+
+          <div style="padding-top: 10px; border-top: 1px dashed var(--border);">
+            <label style="display:block; margin-bottom:5px;">📥 Restore dari Email (Tempel isi email jika ganti HP)</label>
+            <textarea id="restore-email-text" placeholder="Tempel teks backup dari email di sini..."></textarea>
+            <button type="button" class="btn btn-success btn-sm" style="margin-top:8px;" onclick="restoreFromEmailText()">🔄 Pulihkan Data</button>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: TAMBAH PAKET / HARGA BARU -->
+        <div class="setting-panel" id="setting-panel-add">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Masuk ke Bagian</label>
+              <select id="new-item-target" onchange="toggleNewItemCategory()">
+                <option value="utama">Paket Utama / Ala Carte</option>
+                <option value="tambahan">Layanan Tambahan / Sewa</option>
+                <option value="kurangan">Kurangan Include (Potong 20%)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="new-item-cat-group">
+              <label>Kategori</label>
+              <select id="new-item-category">
+                <option value="✨ 5. ALA CARTE">✨ 5. ALA CARTE</option>
+                <option value="👑 4. PAKET RESEPSI 2026">👑 4. PAKET RESEPSI 2026</option>
+                <option value="💍 3. AKAD NIKAH">💍 3. AKAD NIKAH</option>
+                <option value="💄 2. MAKEUP REGULER & ACARA">💄 2. MAKEUP REGULER & ACARA</option>
+                <option value="🌿 1. HENNA ART">🌿 1. HENNA ART</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Nama Paket / Layanan *</label>
+              <input type="text" id="new-item-name" placeholder="Contoh: Melati Sunda">
+            </div>
+
+            <div class="form-group">
+              <label>Harga (Rp) *</label>
+              <input type="number" id="new-item-price" placeholder="350000" min="0" step="5000">
+            </div>
+
+            <div class="form-group full" id="new-item-include-group">
+              <label>Rincian Fasilitas Include (Opsional)</label>
+              <input type="text" id="new-item-include" placeholder="Isi rincian apa saja yang didapat di paket ini">
+            </div>
+
+            <div class="form-group full">
+              <button type="button" class="btn btn-dark" style="width:100%;" onclick="addNewPriceItem()">+ Simpan Paket / Harga Baru</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: UBAH / HAPUS HARGA & BERSIH JADWAL LAMA -->
+        <div class="setting-panel" id="setting-panel-edit">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <select id="manage-price-group" onchange="renderPriceManager()" style="max-width: 240px;">
+              <option value="utama">Paket Utama & Ala Carte</option>
+              <option value="tambahan">Layanan Tambahan / Sewa</option>
+              <option value="kurangan">Kurangan Include (Potong 20%)</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-danger-soft" onclick="resetPricesToDefault()">Reset Awal 2026</button>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 10px;">
+            <input type="text" id="manage-price-search" placeholder="🔍 Cari nama paket/layanan..." oninput="renderPriceManager()">
+          </div>
+
+          <div id="price-manager-list" style="max-height: 320px; overflow-y: auto; padding-right: 4px;"></div>
+
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <small style="color: var(--text-muted);">Hapus permanen semua jadwal yang tanggalnya sudah lewat:</small>
+            <button type="button" class="btn btn-sm btn-danger-soft" onclick="purgePastBookings()">🧹 Hapus Jadwal Berlalu</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BANNER PENGINGAT HARI INI & BESOK ==================== -->
+    <section class="upcoming-alert" id="upcoming-alert-box">
+      <div class="upcoming-alert-title">🔔 Pengingat Jadwal Terdekat (Hari Ini & Besok)</div>
+      <div id="upcoming-alert-list"></div>
+    </section>
+
+    <!-- ==================== 2. TANGGALAN UTAMA ==================== -->
+    <section class="calendar-card">
+      <div class="cal-topbar">
+        <div class="cal-month-nav">
+          <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)" title="Bulan Sebelumnya">◀</button>
+          <h2 class="cal-month-title" id="cal-month-label">Desember 2026</h2>
+          <button type="button" class="cal-nav-btn" onclick="changeMonth(1)" title="Bulan Berikutnya">▶</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-soft" onclick="goToday()">Hari Ini</button>
+      </div>
+
+      <div class="cal-grid-header">
+        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+      </div>
+
+      <div class="cal-grid" id="big-calendar-grid"></div>
+
+      <!-- Keterangan Penanda Warna -->
+      <div class="cal-legend-bottom">
+        <span class="legend-item"><span class="swatch swatch-pribadi"></span> Bookingan</span>
+        <span class="legend-item"><span class="swatch swatch-team"></span> Job Team</span>
+        <span class="legend-item"><span class="swatch swatch-both"></span> Bookingan & Team</span>
+        <span class="legend-item"><span class="swatch swatch-today"></span> Hari Ini</span>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DAFTAR RINCIAN JADWAL & BOOKINGAN ==================== -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h3 class="card-title" id="list-card-title">📋 Daftar Jadwal yang Akan Datang</h3>
+          <small id="selected-date-hint" style="color: var(--text-muted); font-size: 0.78rem;">
+            Menampilkan jadwal mulai hari ini &amp; yang akan datang. Ketuk tanggal di kalender untuk filter tanggal tertentu.
+          </small>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" id="clear-date-filter-btn" style="display:none;" onclick="clearDateFilter()">Tampilkan Akan Datang</button>
+      </div>
+
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" onclick="setBookingFilter('all', this)">Akan Datang (<span id="count-all">0</span>)</button>
+        <button type="button" class="filter-pill" onclick="setBookingFilter('Pribadi', this)">📅 Bookingan (<span id="count-pribadi">0</span>)</button>
+        <button type="button" class="filter-pill" onclick="setBookingFilter('Team', this)">👥 Job Team (<span id="count-team">0</span>)</button>
+        <button type="button" class="filter-pill" onclick="setBookingFilter('belum_lunas', this)">⏳ Belum Lunas</button>
+        <button type="button" class="filter-pill" onclick="setBookingFilter('arsip_berlalu', this)">🗂️ Arsip Berlalu (<span id="count-past">0</span>)</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <input type="text" id="bk-search" placeholder="🔍 Cari nama, ikut siapa, alamat, atau jenis job..." oninput="renderBookings()">
+      </div>
+
+      <div id="booking-list" class="booking-list"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL NOTA SIAP KIRIM ==================== -->
+  <div class="modal-backdrop" id="nota-modal" onclick="if(event.target===this) closeNotaModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-family:'Playfair Display', serif; color:var(--primary-dark);">🧾 Nota Otomatis Terbentuk</h3>
+        <button type="button" class="btn btn-sm btn-soft" onclick="closeNotaModal()">✕</button>
+      </div>
+
+      <div class="nota-box" id="modal-nota-printable">
+        <div class="nota-brand">
+          <h2>NIKNA STUDIO</h2>
+          <span>Makeup &bull; Henna Art &bull; Wedding</span>
+        </div>
+
+        <div class="nota-meta">
+          <div>
+            <span>Customer</span>
+            <strong id="m-cust-name">-</strong>
+          </div>
+          <div>
+            <span>Tanggal & Jam</span>
+            <strong id="m-cust-datetime">-</strong>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <span>Lokasi Acara</span>
+            <strong id="m-cust-address">-</strong>
+          </div>
+        </div>
+
+        <div class="nota-section-title">Paket / Layanan Diambil</div>
+        <div id="m-paket-rows"></div>
+
+        <div class="nota-section-title">Tambahan & Sewa (+)</div>
+        <div id="m-tambahan-rows"></div>
+
+        <div class="nota-section-title minus">Kurangan / Batal Include (-)</div>
+        <div id="m-kurangan-rows"></div>
+
+        <div class="nota-totals">
+          <div class="nota-total-row">
+            <span>Subtotal Paket</span>
+            <span id="m-sum-paket">Rp 0</span>
+          </div>
+          <div class="nota-total-row">
+            <span>Tambahan + Transport</span>
+            <span id="m-sum-tambahan">Rp 0</span>
+          </div>
+          <div class="nota-total-row" style="color: var(--danger);">
+            <span>Kurangan (potong 20%)</span>
+            <span id="m-sum-kurangan">- Rp 0</span>
+          </div>
+
+          <div class="nota-grand-total">
+            <span>TOTAL BAYAR</span>
+            <span id="m-sum-grand">Rp 0</span>
+          </div>
+
+          <div class="nota-total-row" style="margin-top: 4px;">
+            <span>DP / Sudah Dibayar</span>
+            <span id="m-sum-dp">Rp 0</span>
+          </div>
+
+          <div class="nota-sisa unpaid" id="m-sisa-box">
+            <span id="m-sisa-label">SISA PELUNASAN</span>
+            <span id="m-sum-sisa">Rp 0</span>
+          </div>
+
+          <div id="m-nota-notes" style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;"></div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;">
+        <a id="m-wa-direct-btn" href="#" target="_blank" rel="noopener" class="btn btn-wa">📲 Kirim ke WA</a>
+        <button type="button" class="btn btn-success" onclick="copyCurrentModalNotaWA()">📋 Salin Teks Nota</button>
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Cetak / PDF</button>
+        <button type="button" class="btn btn-warning-soft" id="m-alarm-btn">🔔 Cek Alarm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL FORMAT PENGINGAT / ALARM ==================== -->
+  <div class="modal-backdrop" id="alarm-modal" onclick="if(event.target===this) closeAlarmModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-family:'Playfair Display', serif; color:var(--primary-dark);">⏰ Pengingat & Alarm HP</h3>
+        <button type="button" class="btn btn-sm btn-soft" onclick="closeAlarmModal()">✕</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">
+        Ketuk <strong>Tambah Kalender</strong> agar alarm otomatis berbunyi di HP, atau salin teks alarm bangun:
+      </p>
+      <div class="alarm-preview-box" id="alarm-preview-text"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-warning-soft" onclick="copyAlarmText()">📋 Salin Teks Alarm</button>
+        <button type="button" class="btn btn-primary" id="modal-ics-btn">🔔 Tambah Kalender</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI HAPUS / RESET ==================== -->
+  <div class="modal-backdrop" id="confirm-modal" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal-card" style="max-width: 380px; text-align: center;">
+      <div style="font-size: 2rem; margin-bottom: 6px;">⚠️</div>
+      <h3 style="font-family:'Playfair Display', serif; color:var(--primary-dark); margin-bottom: 6px;" id="confirm-modal-title">Konfirmasi</h3>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;" id="confirm-modal-msg">Apakah Anda yakin?</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn btn-soft" onclick="closeConfirmModal()">Batal</button>
+        <button type="button" class="btn btn-danger-soft" style="background:var(--danger); color:#fff;" id="confirm-modal-yes">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== KONFIGURASI GOOGLE SHEETS (AKUN NIKNASTUDIO) ====================
+    // Tempel URL Web App Google Apps Script milik akun niknastudio di bawah ini
+    // agar saat dibuka dari HP atau laptop mana pun langsung otomatis terhubung:
+    const DEFAULT_GOOGLE_SCRIPT_URL = "";
+
+    // ==================== SAFE STORAGE HELPER ====================
+    const memoryStorageFallback = {};
+    function safeStorageGet(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key) ? memoryStorageFallback[key] : null;
+      }
+    }
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+      } catch (e) {
+        memoryStorageFallback[key] = String(val);
+      }
+    }
+    function safeStorageRemove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (e) {
+        delete memoryStorageFallback[key];
+      }
+    }
+
+    // ==================== GENERATE IKON LAYAR UTAMA IPHONE ====================
+    (function generateAppleIcon() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, "#631829");
+        grad.addColorStop(1, "#b8895a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.45)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(14, 14, 152, 152);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 54px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("NS", 90, 82);
+
+        ctx.font = "600 14px sans-serif";
+        ctx.fillText("NIKNA STUDIO", 90, 126);
+
+        const iconEl = document.getElementById("apple-touch-icon");
+        if (iconEl) iconEl.href = canvas.toDataURL("image/png");
+      } catch (e) {}
+    })();
+
+    // ==================== HELPER COPY & CONFIRM ====================
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopyText(text, successMsg);
+        });
+      } else {
+        fallbackCopyText(text, successMsg);
+      }
+    }
+
+    function fallbackCopyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("⚠️ Gagal menyalin otomatis");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let pendingConfirmAction = null;
+    function showConfirmDialog(title, msg, onConfirm) {
+      document.getElementById("confirm-modal-title").textContent = title;
+      document.getElementById("confirm-modal-msg").textContent = msg;
+      pendingConfirmAction = onConfirm;
+      document.getElementById("confirm-modal").classList.add("show");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirm-modal").classList.remove("show");
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById("confirm-modal-yes").onclick = function () {
+      if (typeof pendingConfirmAction === "function") {
+        pendingConfirmAction();
+      }
+      closeConfirmModal();
+    };
+
+    // ==================== DATA DEFAULT PRICE LIST NIKNA STUDIO 2026 ====================
+    const DEFAULT_PRICE_UTAMA = [
+      // 1. HENNA ART
+      { category: "🌿 1. HENNA ART", id: "henna-noreq", name: "Henna Wedding (No Request)", price: 275000 },
+      { category: "🌿 1. HENNA ART", id: "henna-req", name: "Henna Wedding (By Request)", price: 350000 },
+      { category: "🌿 1. HENNA ART", id: "henna-eng", name: "Henna Engagement / Wisuda (per tangan)", price: 100000 },
+
+      // 2. MAKEUP REGULER & ACARA
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-mat", name: "Makeup Maternity & Prewed", price: 250000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-bm", name: "Makeup Bridesmaid / Among Tamu", price: 85000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-kar-simple", name: "Makeup Karnaval / Tari (Simple)", price: 80000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-kar-manik", name: "Makeup Karnaval / Tari (Dengan Manik-manik)", price: 150000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-sd", name: "Makeup Wisuda SD", price: 80000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-smpsma", name: "Makeup Wisuda SMP / SMA", price: 100000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-yudisium", name: "Makeup Yudisium", price: 200000 },
+      { category: "💄 2. MAKEUP REGULER & ACARA", id: "mua-yearbook", name: "Makeup Yearbook", price: 85000 },
+
+      // 3. AKAD NIKAH
+      { category: "💍 3. AKAD NIKAH", id: "akad-mua", name: "Akad Nikah — Hanya Makeup", price: 500000 },
+      { category: "💍 3. AKAD NIKAH", id: "akad-modern", name: "Akad Nikah — Tema Modern / Mahkota (Melati asli)", price: 1200000 },
+      { category: "💍 3. AKAD NIKAH", id: "akad-adat", name: "Akad Nikah — Tema Adat (Melati asli)", price: 2000000 },
+
+      // 4. PAKET RESEPSI 2026
+      {
+        category: "👑 4. PAKET RESEPSI 2026",
+        id: "paket-a",
+        name: "Paket A. Makeup Resepsi",
+        price: 3000000,
+        include: "2 set busana pengantin (akad & resepsi), 2 makeup ibu + kebaya lengkap (tanpa selop), 2 beskap bapak lengkap, 1 konsep adat (Siger/Solo Putri) + melati asli, Free makeup 2 org, softlens normal & kuku palsu."
+      },
+      {
+        category: "👑 4. PAKET RESEPSI 2026",
+        id: "paket-b",
+        name: "Paket B. Makeup Resepsi Plus",
+        price: 3500000,
+        include: "Semua fasilitas Paket A + Free juru adat + Free makeup patah (bisa dialihkan 1 makeup remaja/dewasa)."
+      },
+      {
+        category: "👑 4. PAKET RESEPSI 2026",
+        id: "paket-c",
+        name: "Paket C. Paket MUA + Photo",
+        price: 5500000,
+        include: "Fasilitas MUA Paket B + 1 Photographer (a day), Unlimited photoshoot & all file edit, Album book besar full cover, Cetak 110 pcs (4R), 2 pcs (12R), 4 pcs (10R), GDrive & Flashdisk."
+      },
+      {
+        category: "👑 4. PAKET RESEPSI 2026",
+        id: "paket-d",
+        name: "Paket D. Paket MUA + Photo + Shooting",
+        price: 7700000,
+        include: "Fasilitas Paket C + 2 Videographer team & video shooting Full HD, 3–4 TV & Live Streaming YouTube."
+      },
+      {
+        category: "👑 4. PAKET RESEPSI 2026",
+        id: "paket-e",
+        name: "Paket E. Paket MUA + Photo + Shooting + Cinematic",
+        price: 9000000,
+        include: "Fasilitas Paket D + Video cinema durasi 3–4 menit."
+      },
+
+      // 5. ALA CARTE
+      { category: "✨ 5. ALA CARTE", id: "ac-only-mua", name: "Only Makeup Pengantin", price: 600000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-melati", name: "Melati", price: 500000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-melati-bando", name: "Melati Bando Ibu", price: 100000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-attire-wanita-500", name: "Attire Wanita (Model Standar)", price: 500000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-attire-wanita-600", name: "Attire Wanita (Model Premium / Spesial)", price: 600000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-attire-pria-100", name: "Attire Pria (Model Standar)", price: 100000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-attire-pria-200", name: "Attire Pria (Model Premium / Spesial)", price: 200000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-henna", name: "Henna (Ala Carte)", price: 300000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-mua-ibu", name: "Makeup Ibu", price: 85000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-fakenails", name: "Fake Nails", price: 30000 },
+      { category: "✨ 5. ALA CARTE", id: "ac-kebaya-ibu", name: "Kebaya Ibu", price: 60000 }
+    ];
+
+    const DEFAULT_PRICE_TAMBAHAN = [
+      { id: "add-busana-prem", name: "Busana Premium", price: 600000 },
+      { id: "add-busana", name: "Tambah Busana Pengantin", price: 500000 },
+      { id: "add-hairdo-pengantin", name: "Hairdo / Sanggul Paes Pengantin", price: 500000 },
+      { id: "add-henna", name: "Henna Pengantin", price: 300000 },
+      { id: "add-sewa-mat-200", name: "Sewa Busana Maternity / Prewed (Standar)", price: 200000 },
+      { id: "add-sewa-mat-500", name: "Sewa Busana Maternity / Prewed (Spesial)", price: 500000 },
+      { id: "add-beskap", name: "Sewa Beskap", price: 100000 },
+      { id: "add-mua-kel", name: "Makeup Keluarga", price: 85000 },
+      { id: "add-kebaya-ibu", name: "Kebaya Ibu", price: 60000 },
+      { id: "add-jas", name: "Sewa Jas", price: 50000 },
+      { id: "add-kebaya-kel", name: "Sewa Kebaya Keluarga", price: 50000 },
+      { id: "add-hairdo-kel", name: "Hairdo / Sanggul Keluarga", price: 50000 },
+      { id: "add-fakenails", name: "Tambah Fake Nails", price: 30000 }
+    ];
+
+    const DEFAULT_KURANGAN_PRESETS = [
+      { id: "kur-busana", name: "Batal 1 Set Busana Pengantin", normalPrice: 500000 },
+      { id: "kur-busana-prem", name: "Batal 1 Set Busana Premium", normalPrice: 600000 },
+      { id: "kur-hairdo-pengantin", name: "Batal Hairdo / Sanggul Paes Pengantin", normalPrice: 500000 },
+      { id: "kur-henna", name: "Batal Henna Pengantin", normalPrice: 300000 },
+      { id: "kur-ibu-lengkap", name: "Batal 1 Makeup Ibu + Kebaya", normalPrice: 145000 },
+      { id: "kur-beskap", name: "Batal 1 Beskap Bapak", normalPrice: 100000 },
+      { id: "kur-mua-kel", name: "Batal 1 Makeup Keluarga / Free Makeup", normalPrice: 85000 },
+      { id: "kur-kebaya-ibu", name: "Batal 1 Kebaya Ibu", normalPrice: 60000 },
+      { id: "kur-kebaya", name: "Batal 1 Sewa Kebaya Keluarga", normalPrice: 50000 }
+    ];
+
+    // ==================== STATE ====================
+    let priceUtama = [];
+    let priceTambahan = [];
+    let priceKurangan = [];
+    let backupEmail = safeStorageGet("niknastudio_backup_email") || "";
+
+    function loadPriceLists() {
+      let saved = null;
+      try {
+        saved = JSON.parse(safeStorageGet("niknastudio_prices_v1") || "null");
+      } catch (e) {}
+      if (saved && Array.isArray(saved.utama) && Array.isArray(saved.tambahan) && Array.isArray(saved.kurangan)) {
+        priceUtama = saved.utama;
+        priceTambahan = saved.tambahan;
+        priceKurangan = saved.kurangan;
+      } else {
+        priceUtama = JSON.parse(JSON.stringify(DEFAULT_PRICE_UTAMA));
+        priceTambahan = JSON.parse(JSON.stringify(DEFAULT_PRICE_TAMBAHAN));
+        priceKurangan = JSON.parse(JSON.stringify(DEFAULT_KURANGAN_PRESETS));
+      }
+    }
+
+    let bkSelectedPakets = [];
+    let bkSelectedTambahans = [];
+    let bkSelectedKurangans = [];
+
+    const todayObj = new Date();
+    let calYear = todayObj.getFullYear();
+    let calMonth = todayObj.getMonth();
+
+    function toISODate(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    function getInitialBookings() {
+      const rawStored = safeStorageGet("niknastudio_bookings_v4");
+      if (rawStored !== null) {
+        try {
+          const parsed = JSON.parse(rawStored);
+          if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+      }
+
+      const todayISO = toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+      const tmr = new Date(todayObj);
+      tmr.setDate(tmr.getDate() + 1);
+      const tmrISO = toISODate(tmr.getFullYear(), tmr.getMonth(), tmr.getDate());
+
+      const nextWeek = new Date(todayObj);
+      nextWeek.setDate(Math.min(28, todayObj.getDate() + 5));
+      const nextWeekISO = toISODate(nextWeek.getFullYear(), nextWeek.getMonth(), nextWeek.getDate());
+
+      const sampleData = [
+        {
+          id: "demo-bk-1",
+          type: "Pribadi",
+          date: todayISO,
+          time: "05:00",
+          name: "Nadia Putri & Dimas",
+          address: "Ds. Jatirejo RT 02/01, Kec. Jatiroto, Kab. Wonogiri",
+          job: "Paket B. Makeup Resepsi Plus, + Henna Pengantin",
+          includeInfo: "Semua fasilitas Paket A + Free juru adat + Free makeup patah (bisa dialihkan 1 makeup remaja/dewasa).",
+          pakets: [
+            {
+              category: "👑 4. PAKET RESEPSI 2026",
+              id: "paket-b",
+              name: "Paket B. Makeup Resepsi Plus",
+              price: 3500000,
+              include: "Semua fasilitas Paket A + Free juru adat + Free makeup patah (bisa dialihkan 1 makeup remaja/dewasa).",
+              qty: 1
+            }
+          ],
+          tambahans: [
+            { id: "add-henna", name: "Henna Pengantin", price: 300000, qty: 1 }
+          ],
+          transport: 50000,
+          kurangans: [],
+          total: 3850000,
+          dp: 1500000,
+          notes: "Adat Solo Putri + Melati asli",
+          reminderMode: "h1_2h"
+        },
+        {
+          id: "demo-tm-1",
+          type: "Team",
+          date: tmrISO,
+          time: "04:30",
+          name: "Ikut Kak Rina MUA",
+          leader: "Kak Rina MUA",
+          job: "Wedding",
+          role: "Dua-duanya (Rias & Henna)",
+          hennaColor: "Maroon",
+          tools: "Bawa Alat Lengkap",
+          transportMode: "Bareng (Titik Kumpul / Dijemput)",
+          dcType: "Dresscode Hitam",
+          dcDetail: "",
+          dresscode: "Dresscode Hitam",
+          address: "Gedung Serbaguna Ngadirojo, Wonogiri",
+          notes: "Standby tepat waktu",
+          reminderMode: "h1_2h"
+        },
+        {
+          id: "demo-bk-2",
+          type: "Pribadi",
+          date: nextWeekISO,
+          time: "06:30",
+          name: "Ayu Lestari",
+          address: "Perum Griya Indah Blok C4, Jatiroto",
+          job: "Akad Nikah — Tema Modern / Mahkota (Melati asli)",
+          includeInfo: "",
+          pakets: [
+            {
+              category: "💍 3. AKAD NIKAH",
+              id: "akad-modern",
+              name: "Akad Nikah — Tema Modern / Mahkota (Melati asli)",
+              price: 1200000,
+              qty: 1
+            }
+          ],
+          tambahans: [],
+          transport: 0,
+          kurangans: [],
+          total: 1200000,
+          dp: 1200000,
+          notes: "Tema Modern / Mahkota",
+          reminderMode: "h1_1h"
+        }
+      ];
+
+      safeStorageSet("niknastudio_bookings_v4", JSON.stringify(sampleData));
+      return sampleData;
+    }
+
+    let bookings = getInitialBookings();
+    let currentBookingFilter = "all";
+    let selectedCalendarDate = "";
+    let activeDrawer = "";
+    let currentAlarmText = "";
+    let currentModalNotaWAText = "";
+
+    function persistBookings() {
+      safeStorageSet("niknastudio_bookings_v4", JSON.stringify(bookings));
+      if (typeof pushOptionalFirebaseSync === "function") {
+        pushOptionalFirebaseSync();
+      }
+    }
+
+    function persistPriceLists() {
+      safeStorageSet("niknastudio_prices_v1", JSON.stringify({
+        utama: priceUtama,
+        tambahan: priceTambahan,
+        kurangan: priceKurangan
+      }));
+      initSelectOptions();
+      renderPriceManager();
+      renderPricelistView();
+      renderBkAllLists();
+      if (typeof pushOptionalFirebaseSync === "function") {
+        pushOptionalFirebaseSync();
+      }
+    }
+
+    // ==================== FORMATTERS ====================
+    function formatRp(num) {
+      return "Rp " + Math.round(num || 0).toLocaleString("id-ID");
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return "-";
+      const days = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+      const months = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d)) return dateStr;
+      return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function subtractMinutesFromTime(timeStr, minsToSubtract) {
+      if (!timeStr || !timeStr.includes(":")) return "04:00";
+      const [h, m] = timeStr.split(":").map(Number);
+      let totalMins = h * 60 + m - minsToSubtract;
+      if (totalMins < 0) totalMins += 24 * 60;
+      const newH = Math.floor(totalMins / 60) % 24;
+      const newM = totalMins % 60;
+      return `${String(newH).padStart(2, "0")}:${String(newM).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // ==================== BACKUP & PINDAH DEVICE (KODE RINGKAS, WA, FILE JSON & FIREBASE OPSIONAL) ====================
+    function encodeUTF8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function decodeBase64ToUTF8(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function buildBackupPayloadObject() {
+      return {
+        app: "NIKNA_STUDIO",
+        version: 4,
+        exportedAt: new Date().toISOString(),
+        bookings,
+        prices: {
+          utama: priceUtama,
+          tambahan: priceTambahan,
+          kurangan: priceKurangan
+        }
+      };
+    }
+
+    function buildBackupPayloadString() {
+      return JSON.stringify(buildBackupPayloadObject());
+    }
+
+    function buildCompactBackupCode() {
+      return "NIKNA_B64:" + encodeUTF8ToBase64(buildBackupPayloadString());
+    }
+
+    function copyCompactBackupCode() {
+      copyTextSafe(buildCompactBackupCode(), "✅ Kode Backup disalin! Tempel di device baru");
+    }
+
+    function prepareBackupWALink() {
+      const todayISO = toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+      const msg = `*BACKUP DATA NIKNA STUDIO (${formatDateIndo(todayISO)})*\nTotal Jadwal: ${bookings.length}\n\nSalin pesan ini lalu tempel di menu *Pengaturan → Backup & Pindah Device* jika membuka di HP/Laptop lain:\n\n${buildCompactBackupCode()}`;
+      const btn = document.getElementById("backup-wa-direct-btn");
+      if (btn) {
+        btn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    function exportBackupJSONFile() {
+      const jsonStr = JSON.stringify(buildBackupPayloadObject(), null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `backup-niknastudio-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast("⬇️ File backup .JSON diunduh!");
+    }
+
+    function importBackupJSONFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const content = e.target && e.target.result ? String(e.target.result) : "";
+        applyRestoredPayload(content);
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreFromDeviceText() {
+      const raw = document.getElementById("restore-device-text").value.trim();
+      if (!raw) {
+        showToast("⚠️ Tempel kode atau teks backup terlebih dahulu");
+        return;
+      }
+      if (applyRestoredPayload(raw)) {
+        document.getElementById("restore-device-text").value = "";
+      }
+    }
+
+    function applyRestoredPayload(rawText) {
+      try {
+        let jsonStr = rawText.trim();
+
+        const b64Match = jsonStr.match(/NIKNA_B64:([A-Za-z0-9+/=]+)/);
+        if (b64Match && b64Match[1]) {
+          jsonStr = decodeBase64ToUTF8(b64Match[1]);
+        } else {
+          const emailMatch = jsonStr.match(/===NIKNA_BACKUP_BEGIN===([\s\S]*?)===NIKNA_BACKUP_END===/);
+          if (emailMatch && emailMatch[1]) {
+            jsonStr = emailMatch[1].trim();
+          }
+        }
+
+        const parsed = JSON.parse(jsonStr);
+        if (parsed && Array.isArray(parsed.bookings)) {
+          bookings = parsed.bookings;
+          persistBookings();
+          if (parsed.prices && Array.isArray(parsed.prices.utama)) {
+            priceUtama = parsed.prices.utama;
+            priceTambahan = parsed.prices.tambahan || priceTambahan;
+            priceKurangan = parsed.prices.kurangan || priceKurangan;
+            persistPriceLists();
+          }
+          renderCalendar();
+          renderBookings();
+          renderUpcomingBanner();
+          showToast("✅ Semua jadwal & pricelist berhasil dipulihkan!");
+          return true;
+        } else if (Array.isArray(parsed)) {
+          bookings = parsed;
+          persistBookings();
+          renderCalendar();
+          renderBookings();
+          renderUpcomingBanner();
+          showToast("✅ Daftar jadwal berhasil dipulihkan!");
+          return true;
+        } else {
+          showToast("❌ Format kode backup tidak dikenali");
+          return false;
+        }
+      } catch (err) {
+        showToast("❌ Gagal membaca data backup, pastikan teks tersalin penuh");
+        return false;
+      }
+    }
+
+    // ==================== OPSIONAL: SINKRON REAL-TIME FIREBASE UNTUK GITHUB PAGES ====================
+    let optFbDb = null;
+    let optFbUnsub = null;
+    let isApplyingFbRemote = false;
+
+    function updateSyncStatusUI(badgeText, detailText) {
+      const badge = document.getElementById("topbar-sync-badge");
+      const detail = document.getElementById("sync-detail-status");
+      if (badge) badge.textContent = badgeText;
+      if (detail) detail.textContent = detailText;
+    }
+
+    async function initOptionalFirebaseSync() {
+      const savedCfgRaw = safeStorageGet("niknastudio_custom_fb_config");
+      const savedWs = safeStorageGet("niknastudio_custom_fb_ws") || "niknastudio-utama";
+      if (!savedCfgRaw) {
+        updateSyncStatusUI("💾 Tersimpan Otomatis di Perangkat", "Data otomatis tersimpan di browser perangkat ini (100% aman di GitHub Pages & offline).");
+        return;
+      }
+
+      try {
+        const cfg = JSON.parse(savedCfgRaw);
+        if (!cfg || !cfg.apiKey || !cfg.projectId) return;
+
+        updateSyncStatusUI("🔄 Menghubungkan Cloud...", "Menghubungkan sinkronisasi Firebase...");
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+
+        const app = appMod.initializeApp(cfg, "nikna-opt-app");
+        const auth = authMod.getAuth(app);
+        await authMod.signInAnonymously(auth);
+        optFbDb = fsMod.getFirestore(app);
+
+        const docRef = fsMod.doc(optFbDb, "niknastudio_workspaces", savedWs);
+        if (optFbUnsub) optFbUnsub();
+
+        optFbUnsub = fsMod.onSnapshot(docRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            isApplyingFbRemote = true;
+            try {
+              if (Array.isArray(data.bookings)) {
+                bookings = data.bookings;
+                safeStorageSet("niknastudio_bookings_v4", JSON.stringify(bookings));
+              }
+              if (data.prices && Array.isArray(data.prices.utama)) {
+                priceUtama = data.prices.utama;
+                priceTambahan = data.prices.tambahan || priceTambahan;
+                priceKurangan = data.prices.kurangan || priceKurangan;
+                safeStorageSet("niknastudio_prices_v1", JSON.stringify(data.prices));
+                initSelectOptions();
+                renderPriceManager();
+                renderPricelistView();
+                renderBkAllLists();
+              }
+              renderCalendar();
+              renderBookings();
+              renderUpcomingBanner();
+            } finally {
+              isApplyingFbRemote = false;
+            }
+            updateSyncStatusUI("☁️ Tersinkron Cloud", `Terhubung ke workspace "${savedWs}". Perubahan otomatis sinkron antar device.`);
+          } else {
+            pushOptionalFirebaseSync();
+          }
+        }, () => {
+          updateSyncStatusUI("💾 Tersimpan Lokal (Cloud Offline)", "Koneksi Cloud terputus, data tetap tersimpan aman di browser.");
+        });
+      } catch (e) {
+        updateSyncStatusUI("💾 Tersimpan Otomatis di Perangkat", "Konfigurasi Cloud tidak aktif, penyimpanan lokal berjalan normal.");
+      }
+    }
+
+    async function pushOptionalFirebaseSync() {
+      if (isApplyingFbRemote || !optFbDb) return;
+      try {
+        const savedWs = safeStorageGet("niknastudio_custom_fb_ws") || "niknastudio-utama";
+        const fsMod = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+        const docRef = fsMod.doc(optFbDb, "niknastudio_workspaces", savedWs);
+        await fsMod.setDoc(docRef, {
+          bookings,
+          prices: {
+            utama: priceUtama,
+            tambahan: priceTambahan,
+            kurangan: priceKurangan
+          },
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    function saveCustomFirebaseConfig() {
+      const ws = (document.getElementById("custom-fb-workspace").value || "niknastudio-utama").trim();
+      const raw = document.getElementById("custom-fb-config").value.trim();
+      if (!raw) {
+        showToast("⚠️ Tempel objek JSON firebaseConfig dulu");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast("⚠️ Format firebaseConfig harus memiliki apiKey & projectId");
+          return;
+        }
+        safeStorageSet("niknastudio_custom_fb_ws", ws);
+        safeStorageSet("niknastudio_custom_fb_config", JSON.stringify(parsed));
+        showToast("☁️ Mengaktifkan sinkronisasi Cloud...");
+        initOptionalFirebaseSync();
+      } catch (e) {
+        showToast("❌ Format JSON tidak valid");
+      }
+    }
+
+    function clearCustomFirebaseConfig() {
+      safeStorageRemove("niknastudio_custom_fb_config");
+      safeStorageRemove("niknastudio_custom_fb_ws");
+      if (optFbUnsub) { optFbUnsub(); optFbUnsub = null; }
+      optFbDb = null;
+      document.getElementById("custom-fb-config").value = "";
+      updateSyncStatusUI("💾 Tersimpan Otomatis di Perangkat", "Sinkronisasi Cloud dimatikan. Penyimpanan lokal tetap aktif.");
+      showToast("ℹ️ Sinkronisasi Cloud dimatikan");
+    }
+
+    // ==================== BACKUP & RESTORE VIA EMAIL ====================
+    function saveBackupEmail() {
+      const val = document.getElementById("backup-email-input").value.trim();
+      if (!val || !val.includes("@")) {
+        showToast("⚠️ Masukkan alamat email yang valid");
+        return;
+      }
+      backupEmail = val;
+      safeStorageSet("niknastudio_backup_email", backupEmail);
+      showToast("✅ Email backup tersimpan!");
+    }
+
+    function buildEmailBodyText() {
+      const summaryLines = bookings.length === 0
+        ? "• Belum ada jadwal tersimpan."
+        : bookings
+            .slice()
+            .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+            .map(b => {
+              if (b.type === "Team") {
+                return `• [${b.date} ${b.time}] TEAM: Ikut ${b.leader} (${b.job} - ${b.role})`;
+              }
+              return `• [${b.date} ${b.time}] BOOKING: ${b.name} (${b.job}) - Total ${formatRp(b.total)}`;
+            })
+            .join("\n");
+
+      return `BACKUP DATA NIKNA STUDIO (${formatDateIndo(toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate()))})
+Total Jadwal: ${bookings.length}
+
+RINGKASAN JADWAL:
+${summaryLines}
+
+----------------------------------------
+KODE RESTORE (SALIN SELURUH ISI EMAIL INI JIKA GANTI HP):
+===NIKNA_BACKUP_BEGIN===
+${buildBackupPayloadString()}
+===NIKNA_BACKUP_END===`;
+    }
+
+    function sendBackupToEmail() {
+      const emailInput = document.getElementById("backup-email-input").value.trim();
+      const targetEmail = emailInput || backupEmail;
+      if (!targetEmail || !targetEmail.includes("@")) {
+        showToast("⚠️ Isi & simpan alamat emailmu dulu ya!");
+        return;
+      }
+      if (emailInput && emailInput !== backupEmail) {
+        backupEmail = emailInput;
+        safeStorageSet("niknastudio_backup_email", backupEmail);
+      }
+
+      const subject = encodeURIComponent(`[NIKNA STUDIO] Backup Jadwal & Harga — ${new Date().toISOString().slice(0, 10)}`);
+      const body = encodeURIComponent(buildEmailBodyText());
+      window.location.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${subject}&body=${body}`;
+    }
+
+    function copyBackupCode() {
+      copyTextSafe(buildEmailBodyText(), "✅ Teks backup disalin! Bisa langsung paste ke Email");
+    }
+
+    function restoreFromEmailText() {
+      const raw = document.getElementById("restore-email-text").value.trim();
+      if (!raw) {
+        showToast("⚠️ Tempel isi email backup terlebih dahulu");
+        return;
+      }
+      if (applyRestoredPayload(raw)) {
+        document.getElementById("restore-email-text").value = "";
+      }
+    }
+
+    // ==================== PENGATURAN RINGKAS BERBASIS OPSI ====================
+    function openSettingPanel(panelName) {
+      ["sync", "email", "add", "edit"].forEach(key => {
+        const panel = document.getElementById("setting-panel-" + key);
+        const btn = document.getElementById("opt-btn-" + key);
+        if (!panel || !btn) return;
+        if (key === panelName) {
+          const willOpen = !panel.classList.contains("open");
+          panel.classList.toggle("open", willOpen);
+          btn.classList.toggle("active", willOpen);
+        } else {
+          panel.classList.remove("open");
+          btn.classList.remove("active");
+        }
+      });
+
+      if (panelName === "sync") {
+        document.getElementById("gsheet-url-input").value = getGoogleScriptUrl();
+      } else if (panelName === "email") {
+        document.getElementById("backup-email-input").value = backupEmail;
+      } else if (panelName === "edit") {
+        renderPriceManager();
+      }
+    }
+
+    // ==================== KONEKSI GOOGLE SHEETS (APPS SCRIPT WEB APP) ====================
+    let isApplyingCloudSnapshot = false;
+
+    function getGoogleScriptUrl() {
+      let savedUrl = "";
+      try {
+        savedUrl = localStorage.getItem("niknastudio_gsheet_url") || "";
+      } catch (e) {}
+      return (savedUrl || DEFAULT_GOOGLE_SCRIPT_URL || "").trim();
+    }
+
+    function updateSyncStatusUI(badgeText, detailText) {
+      const badge = document.getElementById("topbar-sync-badge");
+      const detail = document.getElementById("sync-detail-status");
+      if (badge) badge.textContent = badgeText;
+      if (detail) detail.textContent = detailText;
+    }
+
+    function toggleSheetsGuide() {
+      const box = document.getElementById("gsheets-guide-box");
+      if (box) {
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      }
+    }
+
+    async function loadFromGoogleSheets(silent = false) {
+      const scriptUrl = getGoogleScriptUrl();
+      if (!scriptUrl) {
+        updateSyncStatusUI("⚠️ Belum Terhubung Google Sheets", "Belum ada URL Google Apps Script. Klik Pengaturan untuk menghubungkan ke akun niknastudio.");
+        return;
+      }
+
+      updateSyncStatusUI("🔄 Memuat Google Sheets...", "Mengambil data terbaru dari Google Sheets niknastudio...");
+
+      try {
+        const sep = scriptUrl.includes("?") ? "&" : "?";
+        const res = await fetch(`${scriptUrl}${sep}action=getAll&t=${Date.now()}`, {
+          method: "GET",
+          redirect: "follow"
+        });
+        const data = await res.json();
+
+        if (data && data.status === "ok") {
+          isApplyingCloudSnapshot = true;
+          try {
+            if (Array.isArray(data.bookings) && data.bookings.length > 0) {
+              bookings = data.bookings;
+              try { localStorage.setItem("niknastudio_bookings_v4", JSON.stringify(bookings)); } catch (e) {}
+            } else if (Array.isArray(data.bookings) && data.bookings.length === 0 && bookings.length > 0) {
+              // Jika Google Sheets masih kosong tapi di HP ada data awal, otomatis unggah ke Sheets
+              isApplyingCloudSnapshot = false;
+              await pushToGoogleSheets(true);
+              return;
+            }
+
+            if (data.prices && Array.isArray(data.prices.utama) && data.prices.utama.length > 0) {
+              priceUtama = data.prices.utama;
+              priceTambahan = data.prices.tambahan || priceTambahan;
+              priceKurangan = data.prices.kurangan || priceKurangan;
+              try {
+                localStorage.setItem("niknastudio_prices_v1", JSON.stringify({
+                  utama: priceUtama,
+                  tambahan: priceTambahan,
+                  kurangan: priceKurangan
+                }));
+              } catch (e) {}
+              initSelectOptions();
+              renderPriceManager();
+              renderPricelistView();
+              renderBkAllLists();
+            }
+
+            renderCalendar();
+            renderBookings();
+            renderUpcomingBanner();
+          } finally {
+            isApplyingCloudSnapshot = false;
+          }
+
+          updateSyncStatusUI("📊 Tersinkron Google Sheets", "Terhubung langsung ke Google Sheets akun niknastudio.");
+          if (!silent) showToast("✅ Data berhasil dimuat dari Google Sheets!");
+        } else {
+          updateSyncStatusUI("⚠️ Cek URL Google Sheets", "Respons Google Apps Script tidak valid. Pastikan akses diatur ke 'Siapa saja (Anyone)'.");
+          if (!silent) showToast("⚠️ Gagal membaca data dari Google Sheets");
+        }
+      } catch (err) {
+        updateSyncStatusUI("📱 Mode Offline (Cache Lokal)", "Tidak dapat menjangkau Google Sheets saat ini. Data tersimpan aman di perangkat.");
+        if (!silent) showToast("⚠️ Koneksi ke Google Sheets gagal, periksa URL atau internet");
+      }
+    }
+
+    async function pushToGoogleSheets(silent = false) {
+      if (isApplyingCloudSnapshot) return;
+      const scriptUrl = getGoogleScriptUrl();
+      if (!scriptUrl) return;
+
+      updateSyncStatusUI("⏳ Menyimpan ke Google Sheets...", "Mengirim data jadwal & pricelist ke Google Sheets niknastudio...");
+
+      try {
+        const payload = JSON.stringify({
+          action: "saveAll",
+          updatedAt: new Date().toISOString(),
+          bookings,
+          prices: {
+            utama: priceUtama,
+            tambahan: priceTambahan,
+            kurangan: priceKurangan
+          }
+        });
+
+        await fetch(scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: payload
+        });
+
+        updateSyncStatusUI("📊 Tersinkron Google Sheets", "Semua booking, jadwal, & pricelist tersimpan otomatis di Google Sheets niknastudio.");
+        if (!silent) showToast("✅ Semua data berhasil dikirim ke Google Sheets!");
+      } catch (err) {
+        updateSyncStatusUI("⚠️ Gagal Kirim ke Sheets", "Data tersimpan lokal, akan dicoba kirim ulang saat koneksi stabil.");
+        if (!silent) showToast("⚠️ Gagal mengirim data ke Google Sheets");
+      }
+    }
+
+    function saveAndLoadGoogleSheets() {
+      const url = document.getElementById("gsheet-url-input").value.trim();
+      if (!url || !url.startsWith("https://script.google.com/")) {
+        showToast("⚠️ Masukkan URL Web App Google Apps Script yang valid");
+        return;
+      }
+      try {
+        localStorage.setItem("niknastudio_gsheet_url", url);
+      } catch (e) {}
+      loadFromGoogleSheets(false);
+    }
+
+    function forcePushGoogleSheets() {
+      const url = document.getElementById("gsheet-url-input").value.trim();
+      if (url && url.startsWith("https://script.google.com/")) {
+        try { localStorage.setItem("niknastudio_gsheet_url", url); } catch (e) {}
+      }
+      if (!getGoogleScriptUrl()) {
+        showToast("⚠️ Isi URL Web App Google Apps Script terlebih dahulu");
+        return;
+      }
+      pushToGoogleSheets(false);
+    }
+
+    // Override persist helpers agar otomatis simpan ke localStorage + Google Sheets
+    const _origPersistPriceLists = persistPriceLists;
+    persistPriceLists = function () {
+      _origPersistPriceLists();
+      renderPricelistView();
+      pushToGoogleSheets(true);
+    };
+
+    const _origPersistBookings = persistBookings;
+    persistBookings = function () {
+      _origPersistBookings();
+      pushToGoogleSheets(true);
+    };
+
+    // ==================== MENU PRICELIST PILAHAN (SIAP KIRIM & PILIH KE BOOKING) ====================
+    let currentPricelistCategory = "pengantin";
+
+    function setPricelistCategory(cat, btn) {
+      currentPricelistCategory = cat;
+      document.querySelectorAll(".pl-cat-pill").forEach(p => p.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderPricelistView();
+    }
+
+    function getFilteredPricelistGroups() {
+      const kw = (document.getElementById("pl-search")?.value || "").toLowerCase().trim();
+      const groups = [];
+
+      const matchCat = (catName) => {
+        if (currentPricelistCategory === "all") return true;
+        if (currentPricelistCategory === "pengantin") return catName.includes("AKAD") || catName.includes("RESEPSI");
+        if (currentPricelistCategory === "henna") return catName.includes("HENNA");
+        if (currentPricelistCategory === "reguler") return catName.includes("REGULER");
+        if (currentPricelistCategory === "alacarte_tambahan") return catName.includes("ALA CARTE");
+        return true;
+      };
+
+      const groupedUtama = {};
+      priceUtama.forEach(item => {
+        if (!matchCat(item.category)) return;
+        if (kw && !`${item.name} ${item.include || ""} ${item.category}`.toLowerCase().includes(kw)) return;
+        if (!groupedUtama[item.category]) groupedUtama[item.category] = [];
+        groupedUtama[item.category].push({ ...item, sourceGroup: "utama" });
+      });
+
+      Object.keys(groupedUtama).forEach(cat => {
+        groups.push({ title: cat, items: groupedUtama[cat] });
+      });
+
+      if (currentPricelistCategory === "alacarte_tambahan" || currentPricelistCategory === "all") {
+        const filteredAdd = priceTambahan
+          .filter(item => !kw || item.name.toLowerCase().includes(kw))
+          .map(item => ({ ...item, sourceGroup: "tambahan" }));
+        if (filteredAdd.length > 0) {
+          groups.push({ title: "➕ LAYANAN TAMBAHAN & SEWA", items: filteredAdd });
+        }
+      }
+
+      return groups;
+    }
+
+    function buildPricelistWAText() {
+      const groups = getFilteredPricelistGroups();
+      if (groups.length === 0) return "Daftar harga NIKNA STUDIO tidak ditemukan.";
+
+      const catLabels = {
+        pengantin: "MAKEUP PENGANTIN (AKAD & RESEPSI)",
+        henna: "HENNA ART",
+        reguler: "MAKEUP REGULER & WISUDA",
+        alacarte_tambahan: "ALA CARTE & LAYANAN TAMBAHAN",
+        all: "LENGKAP 2026"
+      };
+
+      const headerTitle = catLabels[currentPricelistCategory] || "NIKNA STUDIO";
+      const bodyLines = groups.map(g => {
+        const lines = g.items.map(it => {
+          const inc = it.include ? `\n  _Include: ${it.include}_` : "";
+          return `• *${it.name}* — *${formatRp(it.price)}*${inc}`;
+        }).join("\n");
+        return `*${g.title}*\n${lines}`;
+      }).join("\n\n");
+
+      return `✨ *PRICELIST ${headerTitle} — NIKNA STUDIO* ✨\n\n${bodyLines}\n\nUntuk cek ketersediaan tanggal & booking silakan balas pesan ini ya kak 🤍`;
+    }
+
+    function renderPricelistView() {
+      const container = document.getElementById("pricelist-items-container");
+      if (!container) return;
+
+      const groups = getFilteredPricelistGroups();
+      const waBtn = document.getElementById("pl-wa-send-btn");
+      if (waBtn) {
+        waBtn.href = `https://wa.me/?text=${encodeURIComponent(buildPricelistWAText())}`;
+      }
+
+      if (groups.length === 0) {
+        container.innerHTML = `<div class="nota-empty" style="text-align:center; padding:18px;">Tidak ada paket atau layanan yang cocok dengan pencarian.</div>`;
+        return;
+      }
+
+      container.innerHTML = groups.map(g => {
+        const itemsHTML = g.items.map(item => `
+          <div class="pl-item-card">
+            <div class="pl-item-top">
+              <div class="pl-item-name">${item.name}</div>
+              <div class="pl-item-price">${formatRp(item.price)}</div>
+            </div>
+            ${item.include ? `<div class="pl-item-include"><strong>Include:</strong> ${item.include}</div>` : ""}
+            <div class="pl-item-actions">
+              <button type="button" class="btn btn-sm btn-primary" onclick="usePricelistItemInBooking('${item.sourceGroup}', '${item.id}')">+ Masukkan ke Booking</button>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="pl-group-header">
+            <span>${g.title}</span>
+            <small style="font-family:inherit; font-size:0.75rem; color:var(--text-muted);">${g.items.length} layanan</small>
+          </div>
+          ${itemsHTML}
+        `;
+      }).join("");
+    }
+
+    function copyCurrentPricelistWA() {
+      copyTextSafe(buildPricelistWAText(), "✅ Pricelist disalin! Siap paste ke WA client");
+    }
+
+    function usePricelistItemInBooking(group, id) {
+      openDrawer("booking");
+      if (group === "utama") {
+        const found = priceUtama.find(x => x.id === id);
+        if (found) {
+          document.getElementById("bk-paket-select").value = found.id;
+          const existing = bkSelectedPakets.find(x => x.id === found.id);
+          if (existing) existing.qty += 1;
+          else bkSelectedPakets.push({ ...found, qty: 1 });
+        }
+      } else {
+        const found = priceTambahan.find(x => x.id === id);
+        if (found) {
+          document.getElementById("bk-tambahan-select").value = found.id;
+          const existing = bkSelectedTambahans.find(x => x.id === found.id);
+          if (existing) existing.qty += 1;
+          else bkSelectedTambahans.push({ ...found, qty: 1 });
+        }
+      }
+      renderBkAllLists();
+      showToast("✅ Masuk ke Form Booking & Nota!");
+    }
+
+    // ==================== KONTROL TASKBAR 4 ICON DI ATAS TANGGALAN ====================
+    function toggleDrawer(name) {
+      if (activeDrawer === name) {
+        closeAllDrawers();
+        return;
+      }
+      openDrawer(name);
+    }
+
+    function openDrawer(name) {
+      activeDrawer = name;
+      ["booking", "job", "pricelist", "settings"].forEach(key => {
+        const dr = document.getElementById("drawer-" + key);
+        const btn = document.getElementById("btn-dock-" + key);
+        if (dr) dr.classList.remove("open");
+        if (btn) btn.classList.remove("active-booking", "active-job", "active-pricelist", "active-settings");
+      });
+
+      const targetDrawer = document.getElementById("drawer-" + name);
+      const targetBtn = document.getElementById("btn-dock-" + name);
+      if (targetDrawer) targetDrawer.classList.add("open");
+      if (targetBtn) targetBtn.classList.add("active-" + name);
+
+      if (name === "booking") {
+        renderBkAllLists();
+      } else if (name === "pricelist") {
+        renderPricelistView();
+      }
+
+      if (selectedCalendarDate) {
+        if (name === "job" && !document.getElementById("tm-date").value) {
+          document.getElementById("tm-date").value = selectedCalendarDate;
+        } else if (name === "booking" && !document.getElementById("bk-date").value) {
+          document.getElementById("bk-date").value = selectedCalendarDate;
+          renderLiveBookingNota();
+        }
+      }
+    }
+
+    function closeAllDrawers() {
+      activeDrawer = "";
+      ["booking", "job", "pricelist", "settings"].forEach(key => {
+        const dr = document.getElementById("drawer-" + key);
+        const btn = document.getElementById("btn-dock-" + key);
+        if (dr) dr.classList.remove("open");
+        if (btn) btn.classList.remove("active-booking", "active-job", "active-pricelist", "active-settings");
+      });
+    }
+
+    // ==================== PENGATURAN PAKET & HARGA ====================
+    function toggleNewItemCategory() {
+      const target = document.getElementById("new-item-target").value;
+      document.getElementById("new-item-cat-group").style.display = target === "utama" ? "flex" : "none";
+      document.getElementById("new-item-include-group").style.display = target === "utama" ? "flex" : "none";
+    }
+
+    function addNewPriceItem() {
+      const target = document.getElementById("new-item-target").value;
+      const category = document.getElementById("new-item-category").value;
+      const name = document.getElementById("new-item-name").value.trim();
+      const price = Math.max(0, parseInt(document.getElementById("new-item-price").value) || 0);
+      const include = document.getElementById("new-item-include").value.trim();
+
+      if (!name || price <= 0) {
+        showToast("⚠️ Isi nama paket/layanan dan harganya!");
+        return;
+      }
+
+      const newId = "custom-" + Date.now();
+      if (target === "utama") {
+        priceUtama.push({ category, id: newId, name, price, include: include || undefined });
+      } else if (target === "tambahan") {
+        priceTambahan.push({ id: newId, name, price });
+      } else {
+        priceKurangan.push({ id: newId, name, normalPrice: price });
+      }
+
+      document.getElementById("new-item-name").value = "";
+      document.getElementById("new-item-price").value = "";
+      document.getElementById("new-item-include").value = "";
+      document.getElementById("manage-price-group").value = target;
+
+      persistPriceLists();
+      showToast("✅ Paket / harga baru ditambahkan!");
+    }
+
+    function updatePriceValue(group, id) {
+      const inputEl = document.getElementById("edit-price-input-" + id);
+      if (!inputEl) return;
+      const newVal = Math.max(0, parseInt(inputEl.value) || 0);
+
+      if (group === "utama") {
+        const item = priceUtama.find(x => x.id === id);
+        if (item) item.price = newVal;
+      } else if (group === "tambahan") {
+        const item = priceTambahan.find(x => x.id === id);
+        if (item) item.price = newVal;
+      } else {
+        const item = priceKurangan.find(x => x.id === id);
+        if (item) item.normalPrice = newVal;
+      }
+
+      persistPriceLists();
+      showToast("✅ Harga berhasil diperbarui!");
+    }
+
+    function deletePriceItem(group, id) {
+      showConfirmDialog("Hapus Harga", "Hapus item ini dari daftar harga?", () => {
+        if (group === "utama") {
+          priceUtama = priceUtama.filter(x => x.id !== id);
+        } else if (group === "tambahan") {
+          priceTambahan = priceTambahan.filter(x => x.id !== id);
+        } else {
+          priceKurangan = priceKurangan.filter(x => x.id !== id);
+        }
+        persistPriceLists();
+        showToast("🗑️ Item dihapus dari daftar harga");
+      });
+    }
+
+    function resetPricesToDefault() {
+      showConfirmDialog("Reset Daftar Harga", "Kembalikan semua daftar paket & harga ke standar awal 2026?", () => {
+        priceUtama = JSON.parse(JSON.stringify(DEFAULT_PRICE_UTAMA));
+        priceTambahan = JSON.parse(JSON.stringify(DEFAULT_PRICE_TAMBAHAN));
+        priceKurangan = JSON.parse(JSON.stringify(DEFAULT_KURANGAN_PRESETS));
+        persistPriceLists();
+        showToast("✅ Daftar harga dikembalikan ke awal 2026");
+      });
+    }
+
+    function renderPriceManager() {
+      const group = document.getElementById("manage-price-group").value;
+      const kw = document.getElementById("manage-price-search").value.toLowerCase().trim();
+      const container = document.getElementById("price-manager-list");
+
+      const list = group === "utama" ? priceUtama : group === "tambahan" ? priceTambahan : priceKurangan;
+      const filtered = list.filter(item => {
+        if (!kw) return true;
+        return `${item.name} ${item.category || ""}`.toLowerCase().includes(kw);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="nota-empty" style="text-align:center; padding:12px;">Tidak ada item yang cocok.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const val = group === "kurangan" ? item.normalPrice : item.price;
+        const subText = group === "utama"
+          ? item.category
+          : group === "kurangan"
+            ? `Potongan nota (80%): ${formatRp(Math.round(val * 0.8))}`
+            : "Layanan Tambahan / Sewa";
+        return `
+          <div class="price-edit-row">
+            <div class="price-edit-info">
+              <strong>${item.name}</strong>
+              <small>${subText}</small>
+            </div>
+            <div class="price-edit-controls">
+              <input type="number" id="edit-price-input-${item.id}" value="${val}" min="0" step="5000">
+              <button type="button" class="btn btn-sm btn-success" onclick="updatePriceValue('${group}', '${item.id}')">Simpan</button>
+              <button type="button" class="btn btn-sm btn-danger-soft" onclick="deletePriceItem('${group}', '${item.id}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== SISTEM PENGINGAT & ALARM KALENDER (.ICS) ====================
+    function buildAlarmSummaryText(item) {
+      const wakeUpTime = subtractMinutesFromTime(item.time, 90);
+      if (item.type === "Team") {
+        return `⏰ SARAN ALARM BANGUN: ${wakeUpTime} WIB
+📅 Tanggal: ${formatDateIndo(item.date)}
+🕒 Jam Standby: ${item.time} WIB
+👥 Job Team — Ikut: ${item.leader} (${item.job})
+✨ Tugas: ${item.role}${item.hennaColor ? ` (Warna Henna: ${item.hennaColor})` : ""}
+🧳 Alat: ${item.tools}
+🚗 Berangkat: ${item.transportMode}
+👗 Dresscode: ${item.dresscode}
+📍 Lokasi: ${item.address}${item.notes ? `\n📝 Catatan: ${item.notes}` : ""}`;
+      } else {
+        const sisa = Math.max(0, (item.total || 0) - (item.dp || 0));
+        return `⏰ SARAN ALARM BANGUN: ${wakeUpTime} WIB
+📅 Tanggal: ${formatDateIndo(item.date)}
+🕒 Jam Mulai: ${item.time} WIB
+💄 Bookingan Client: ${item.name}
+💼 Paket/Job: ${item.job}${item.includeInfo ? `\n📋 Include: ${item.includeInfo}` : ""}
+📍 Lokasi: ${item.address}${item.total > 0 ? `\n💰 Sisa Pelunasan: ${sisa === 0 ? "LUNAS ✅" : formatRp(sisa)}` : ""}${item.notes ? `\n📝 Catatan: ${item.notes}` : ""}`;
+      }
+    }
+
+    function triggerIPhoneCalendarAlarm(item, mode = "h1_2h") {
+      if (!item || !item.date || mode === "none") return;
+
+      const cleanDate = item.date.replace(/-/g, "");
+      const timeParts = (item.time || "05:00").split(":");
+      const hh = String(timeParts[0] || "05").padStart(2, "0");
+      const mm = String(timeParts[1] || "00").padStart(2, "0");
+      const endHH = String((parseInt(hh, 10) + 2) % 24).padStart(2, "0");
+
+      const dtStart = `${cleanDate}T${hh}${mm}00`;
+      const dtEnd = `${cleanDate}T${endHH}${mm}00`;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      const title = item.type === "Team"
+        ? `[NIKNA STUDIO] Job Team: Ikut ${item.leader} (${item.role})`
+        : `[NIKNA STUDIO] Booking: ${item.name} (${item.job})`;
+
+      const descRaw = buildAlarmSummaryText(item).replace(/\n/g, "\\n");
+      const locRaw = (item.address || "-").replace(/\n/g, " ");
+
+      let triggers = ["-P1D", "-PT120M"];
+      if (mode === "h1_1h") triggers = ["-P1D", "-PT60M"];
+      if (mode === "1h_30m") triggers = ["-PT60M", "-PT30M"];
+
+      const alarmsICS = triggers.map(tr => [
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${title}`,
+        `TRIGGER:${tr}`,
+        "END:VALARM"
+      ].join("\r\n")).join("\r\n");
+
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//NIKNA STUDIO//Jadwal & Alarm 2026//ID",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:${item.id}@niknastudio.id`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${locRaw}`,
+        `DESCRIPTION:${descRaw}`,
+        alarmsICS,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pengingat-niknastudio-${item.date}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    function openAlarmModal(id) {
+      const item = bookings.find(b => b.id === id);
+      if (!item) return;
+      currentAlarmText = buildAlarmSummaryText(item);
+      document.getElementById("alarm-preview-text").textContent = currentAlarmText;
+      document.getElementById("modal-ics-btn").onclick = () => {
+        triggerIPhoneCalendarAlarm(item, item.reminderMode || "h1_2h");
+        showToast("🔔 File kalender (.ics) diunduh!");
+      };
+      document.getElementById("alarm-modal").classList.add("show");
+    }
+
+    function closeAlarmModal() {
+      document.getElementById("alarm-modal").classList.remove("show");
+    }
+
+    function copyAlarmText() {
+      copyTextSafe(currentAlarmText, "✅ Format alarm disalin! Siap paste ke Pengingat/Alarm");
+    }
+
+    function renderUpcomingBanner() {
+      const todayISO = toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+      const tmrObj = new Date(todayObj);
+      tmrObj.setDate(tmrObj.getDate() + 1);
+      const tmrISO = toISODate(tmrObj.getFullYear(), tmrObj.getMonth(), tmrObj.getDate());
+
+      const soonJobs = bookings
+        .filter(b => b.date === todayISO || b.date === tmrISO)
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+      const box = document.getElementById("upcoming-alert-box");
+      const list = document.getElementById("upcoming-alert-list");
+
+      if (soonJobs.length === 0) {
+        box.style.display = "none";
+        return;
+      }
+
+      box.style.display = "block";
+      list.innerHTML = soonJobs.map(j => {
+        const whenLabel = j.date === todayISO ? "HARI INI" : "BESOK";
+        const title = j.type === "Team"
+          ? `👥 Team: Ikut ${j.leader} (${j.role} • ${j.tools})`
+          : `💄 Booking: ${j.name} (${j.job})`;
+        return `
+          <div class="upcoming-item">
+            <div><strong>[${whenLabel} • ${j.time}]</strong> ${title}</div>
+            <div style="display:flex; gap:5px;">
+              ${j.type === "Pribadi" ? `<button type="button" class="btn btn-sm btn-accent-soft" onclick="openNotaModal('${j.id}')">🧾 Nota</button>` : ""}
+              <button type="button" class="btn btn-sm btn-warning-soft" onclick="openAlarmModal('${j.id}')">⏰ Alarm</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== TANGGALAN ====================
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      else if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function goToday() {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      selectedCalendarDate = toISODate(calYear, calMonth, now.getDate());
+      renderCalendar();
+      renderBookings();
+    }
+
+    function renderCalendar() {
+      const monthNames = [
+        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+      ];
+      document.getElementById("cal-month-label").textContent = `${monthNames[calMonth]} ${calYear}`;
+
+      const grid = document.getElementById("big-calendar-grid");
+      grid.innerHTML = "";
+
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayISO = toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+
+      for (let i = 0; i < firstDay; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "cal-cell empty";
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = toISODate(calYear, calMonth, day);
+        const dayOfWeek = new Date(calYear, calMonth, day).getDay();
+        const dayJobs = bookings.filter(b => b.date === iso);
+
+        const cell = document.createElement("div");
+        cell.className = "cal-cell";
+        if (dayOfWeek === 0) cell.classList.add("sunday");
+        if (iso === todayISO) cell.classList.add("is-today");
+        if (iso === selectedCalendarDate) cell.classList.add("selected");
+
+        if (dayJobs.length > 0) {
+          const hasPribadi = dayJobs.some(j => j.type === "Pribadi");
+          const hasTeam = dayJobs.some(j => j.type === "Team");
+          if (hasPribadi && hasTeam) {
+            cell.classList.add("mark-both");
+          } else if (hasPribadi) {
+            cell.classList.add("mark-pribadi");
+          } else if (hasTeam) {
+            cell.classList.add("mark-team");
+          }
+        }
+
+        cell.innerHTML = `<span class="cal-day-num">${day}</span>`;
+        cell.onclick = () => selectCalendarDate(iso);
+        grid.appendChild(cell);
+      }
+    }
+
+    function selectCalendarDate(iso) {
+      selectedCalendarDate = (selectedCalendarDate === iso) ? "" : iso;
+      renderCalendar();
+      renderBookings();
+    }
+
+    function clearDateFilter() {
+      selectedCalendarDate = "";
+      renderCalendar();
+      renderBookings();
+    }
+
+    // ==================== FORM JOB TEAM ====================
+    function toggleHennaColor() {
+      const role = document.getElementById("tm-role").value;
+      const showHenna = role === "Henna" || role === "Dua-duanya (Rias & Henna)";
+      document.getElementById("tm-henna-color-group").style.display = showHenna ? "flex" : "none";
+    }
+
+    function toggleDresscodeInput() {
+      const dcType = document.getElementById("tm-dresscode-type").value;
+      document.getElementById("tm-dresscode-detail-group").style.display =
+        dcType === "Dresscode Tertentu" ? "flex" : "none";
+    }
+
+    function saveJobTeam() {
+      const editId = document.getElementById("edit-job-id").value;
+      const date = document.getElementById("tm-date").value;
+      const time = document.getElementById("tm-time").value;
+      const leader = document.getElementById("tm-leader").value.trim();
+      const job = document.getElementById("tm-job-select").value;
+      const role = document.getElementById("tm-role").value;
+      const hennaColor = (role === "Henna" || role === "Dua-duanya (Rias & Henna)")
+        ? document.getElementById("tm-henna-color").value
+        : "";
+      const tools = document.getElementById("tm-tools").value;
+      const transportMode = document.getElementById("tm-transport").value;
+      const dcType = document.getElementById("tm-dresscode-type").value;
+      const dcDetail = document.getElementById("tm-dresscode-detail").value.trim();
+      const dresscode = dcType === "Dresscode Tertentu"
+        ? `Dresscode: ${dcDetail || "Sesuai info"}`
+        : dcType;
+      const address = document.getElementById("tm-address").value.trim();
+      const notes = document.getElementById("tm-notes-select").value;
+      const reminderMode = document.getElementById("tm-reminder").value;
+
+      if (!date || !time || !leader) {
+        showToast("⚠️ Isi Tanggal, Jam, & Ikut Siapa!");
+        return;
+      }
+
+      const record = {
+        id: editId || "job-" + Date.now(),
+        type: "Team",
+        date,
+        time,
+        name: `Ikut ${leader}`,
+        leader,
+        job,
+        role,
+        hennaColor,
+        tools,
+        transportMode,
+        dcType,
+        dcDetail,
+        dresscode,
+        address: address || "-",
+        notes,
+        reminderMode
+      };
+
+      if (editId) {
+        const idx = bookings.findIndex(b => b.id === editId);
+        if (idx !== -1) bookings[idx] = record;
+        showToast("✅ Job Team diperbarui");
+      } else {
+        bookings.push(record);
+        showToast("✅ Job Team tersimpan!");
+      }
+
+      if (reminderMode !== "none") {
+        triggerIPhoneCalendarAlarm(record, reminderMode);
+      }
+
+      jumpCalendarTo(date);
+      persistBookings();
+      resetJobForm();
+      closeAllDrawers();
+      renderCalendar();
+      renderBookings();
+      renderUpcomingBanner();
+    }
+
+    function resetJobForm() {
+      document.getElementById("edit-job-id").value = "";
+      document.getElementById("tm-date").value = "";
+      document.getElementById("tm-time").value = "";
+      document.getElementById("tm-leader").value = "";
+      document.getElementById("tm-job-select").selectedIndex = 0;
+      document.getElementById("tm-role").value = "Rias";
+      toggleHennaColor();
+      document.getElementById("tm-tools").value = "Bawa Alat Lengkap";
+      document.getElementById("tm-transport").value = "Bareng (Titik Kumpul / Dijemput)";
+      document.getElementById("tm-dresscode-type").value = "Bebas / Rapi";
+      toggleDresscodeInput();
+      document.getElementById("tm-dresscode-detail").value = "";
+      document.getElementById("tm-address").value = "";
+      document.getElementById("tm-notes-select").value = "";
+      document.getElementById("tm-reminder").value = "h1_2h";
+      document.getElementById("job-form-title").textContent = "👥 Masukin Job (Aku Jadi Team)";
+    }
+
+    // ==================== FORM BOOKINGAN + KALKULATOR NOTA TERPADU ====================
+    function getEffectivePaketsForBooking() {
+      if (bkSelectedPakets.length > 0) return bkSelectedPakets;
+      const id = document.getElementById("bk-paket-select").value;
+      const qty = Math.max(1, parseInt(document.getElementById("bk-qty-paket").value) || 1);
+      const found = priceUtama.find(x => x.id === id);
+      return found ? [{ ...found, qty }] : [];
+    }
+
+    function onBkPaketChange() {
+      renderBkAllLists();
+    }
+
+    function addBkPaketItem() {
+      const id = document.getElementById("bk-paket-select").value;
+      const qty = Math.max(1, parseInt(document.getElementById("bk-qty-paket").value) || 1);
+      const found = priceUtama.find(x => x.id === id);
+      if (!found) return;
+
+      const existing = bkSelectedPakets.find(x => x.id === id);
+      if (existing) existing.qty += qty;
+      else bkSelectedPakets.push({ ...found, qty });
+
+      document.getElementById("bk-qty-paket").value = 1;
+      renderBkAllLists();
+    }
+
+    function addBkTambahanItem() {
+      const id = document.getElementById("bk-tambahan-select").value;
+      const qty = Math.max(1, parseInt(document.getElementById("bk-qty-tambahan").value) || 1);
+      const found = priceTambahan.find(x => x.id === id);
+      if (!found) return;
+
+      const existing = bkSelectedTambahans.find(x => x.id === id);
+      if (existing) existing.qty += qty;
+      else bkSelectedTambahans.push({ ...found, qty });
+
+      document.getElementById("bk-qty-tambahan").value = 1;
+      renderBkAllLists();
+    }
+
+    function addBkCustomTambahan() {
+      const name = document.getElementById("bk-custom-add-name").value.trim();
+      const price = Math.max(0, parseInt(document.getElementById("bk-custom-add-price").value) || 0);
+      if (!name || price <= 0) {
+        showToast("⚠️ Isi nama & harga tambahan dulu");
+        return;
+      }
+      bkSelectedTambahans.push({ id: "custom-add-" + Date.now(), name, price, qty: 1 });
+      document.getElementById("bk-custom-add-name").value = "";
+      document.getElementById("bk-custom-add-price").value = "";
+      renderBkAllLists();
+    }
+
+    function addBkKuranganItem() {
+      const id = document.getElementById("bk-kurangan-select").value;
+      const qty = Math.max(1, parseInt(document.getElementById("bk-qty-kurangan").value) || 1);
+      const found = priceKurangan.find(x => x.id === id);
+      if (!found) return;
+
+      const netPrice = Math.round(found.normalPrice * 0.8);
+      const existing = bkSelectedKurangans.find(x => x.id === id);
+      if (existing) existing.qty += qty;
+      else {
+        bkSelectedKurangans.push({
+          id: found.id,
+          name: found.name,
+          normalPrice: found.normalPrice,
+          netPrice,
+          qty
+        });
+      }
+      document.getElementById("bk-qty-kurangan").value = 1;
+      renderBkAllLists();
+    }
+
+    function addBkCustomKurangan() {
+      const name = document.getElementById("bk-custom-kurang-name").value.trim();
+      const normalPrice = Math.max(0, parseInt(document.getElementById("bk-custom-kurang-price").value) || 0);
+      if (!name || normalPrice <= 0) {
+        showToast("⚠️ Isi nama item & harga awalnya");
+        return;
+      }
+      const netPrice = Math.round(normalPrice * 0.8);
+      bkSelectedKurangans.push({
+        id: "custom-kurang-" + Date.now(),
+        name,
+        normalPrice,
+        netPrice,
+        qty: 1
+      });
+      document.getElementById("bk-custom-kurang-name").value = "";
+      document.getElementById("bk-custom-kurang-price").value = "";
+      renderBkAllLists();
+    }
+
+    function updateBkQty(type, index, delta) {
+      const list = type === "paket" ? bkSelectedPakets : type === "tambahan" ? bkSelectedTambahans : bkSelectedKurangans;
+      list[index].qty += delta;
+      if (list[index].qty <= 0) list.splice(index, 1);
+      renderBkAllLists();
+    }
+
+    function removeBkItem(type, index) {
+      const list = type === "paket" ? bkSelectedPakets : type === "tambahan" ? bkSelectedTambahans : bkSelectedKurangans;
+      list.splice(index, 1);
+      renderBkAllLists();
+    }
+
+    function renderBkAllLists() {
+      document.getElementById("bk-paket-list").innerHTML = bkSelectedPakets.map((item, idx) => `
+        <div class="item-pill">
+          <div class="item-pill-info">
+            <strong>${item.name}</strong>
+            <small>${formatRp(item.price)} &times; ${item.qty}</small>
+          </div>
+          <div class="item-pill-actions">
+            <div class="qty-control">
+              <button type="button" onclick="updateBkQty('paket', ${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="updateBkQty('paket', ${idx}, 1)">+</button>
+            </div>
+            <strong>${formatRp(item.price * item.qty)}</strong>
+            <button type="button" class="remove-btn" onclick="removeBkItem('paket', ${idx})">&times;</button>
+          </div>
+        </div>
+      `).join("");
+
+      const activePakets = getEffectivePaketsForBooking();
+      const includeBox = document.getElementById("bk-include-info");
+      const withIncludes = activePakets.filter(p => p.include);
+      if (withIncludes.length > 0) {
+        includeBox.style.display = "block";
+        includeBox.innerHTML = withIncludes
+          .map(p => `<strong>📋 Include ${p.name}:</strong><br>${p.include}`)
+          .join("<br><br>");
+      } else {
+        includeBox.style.display = "none";
+        includeBox.innerHTML = "";
+      }
+
+      document.getElementById("bk-tambahan-list").innerHTML = bkSelectedTambahans.map((item, idx) => `
+        <div class="item-pill">
+          <div class="item-pill-info">
+            <strong>${item.name}</strong>
+            <small>${formatRp(item.price)} &times; ${item.qty}</small>
+          </div>
+          <div class="item-pill-actions">
+            <div class="qty-control">
+              <button type="button" onclick="updateBkQty('tambahan', ${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="updateBkQty('tambahan', ${idx}, 1)">+</button>
+            </div>
+            <strong>+ ${formatRp(item.price * item.qty)}</strong>
+            <button type="button" class="remove-btn" onclick="removeBkItem('tambahan', ${idx})">&times;</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("bk-kurangan-list").innerHTML = bkSelectedKurangans.map((item, idx) => `
+        <div class="item-pill kurangan">
+          <div class="item-pill-info">
+            <strong>${item.name}</strong>
+            <small>Awal ${formatRp(item.normalPrice)} &minus; potong 20% = <strong>${formatRp(item.netPrice)}</strong></small>
+          </div>
+          <div class="item-pill-actions">
+            <div class="qty-control">
+              <button type="button" onclick="updateBkQty('kurangan', ${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="updateBkQty('kurangan', ${idx}, 1)">+</button>
+            </div>
+            <strong style="color:var(--danger);">- ${formatRp(item.netPrice * item.qty)}</strong>
+            <button type="button" class="remove-btn" onclick="removeBkItem('kurangan', ${idx})">&times;</button>
+          </div>
+        </div>
+      `).join("");
+
+      renderLiveBookingNota();
+    }
+
+    function renderNotaIntoElements(prefix, data) {
+      document.getElementById(`${prefix}-cust-name`).textContent = data.name || "-";
+      document.getElementById(`${prefix}-cust-datetime`).textContent =
+        (data.date ? formatDateIndo(data.date) : "-") + (data.time ? ` • ${data.time}` : "");
+      document.getElementById(`${prefix}-cust-address`).textContent = data.address || "-";
+
+      let sumPaket = 0;
+      const paketRowsEl = document.getElementById(`${prefix}-paket-rows`);
+      if (!data.pakets || data.pakets.length === 0) {
+        paketRowsEl.innerHTML = `<div class="nota-empty">${data.job || "Belum ada paket dipilih"}</div>`;
+        sumPaket = data.total || 0;
+      } else {
+        paketRowsEl.innerHTML = data.pakets.map(item => {
+          const sub = item.price * item.qty;
+          sumPaket += sub;
+          return `
+            <div class="nota-line">
+              <div>
+                ${item.name} ${item.qty > 1 ? `(${item.qty}x)` : ""}
+                ${item.include ? `<small style="display:block; color:var(--text-muted); font-size:0.73rem; margin-top:2px;">Include: ${item.include}</small>` : ""}
+              </div>
+              <strong>${formatRp(sub)}</strong>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const transport = Math.max(0, data.transport || 0);
+      let sumTambahan = transport;
+      const tambahanHTML = (data.tambahans || []).map(item => {
+        const sub = item.price * item.qty;
+        sumTambahan += sub;
+        return `
+          <div class="nota-line">
+            <div>+ ${item.name} ${item.qty > 1 ? `(${item.qty}x)` : ""}</div>
+            <span>${formatRp(sub)}</span>
+          </div>
+        `;
+      }).join("");
+
+      const transportHTML = transport > 0
+        ? `<div class="nota-line"><div>+ Biaya Transport</div><span>${formatRp(transport)}</span></div>`
+        : "";
+
+      document.getElementById(`${prefix}-tambahan-rows`).innerHTML = (tambahanHTML || transportHTML)
+        ? tambahanHTML + transportHTML
+        : `<div class="nota-empty">Tidak ada tambahan</div>`;
+
+      let sumKurangan = 0;
+      const kuranganRowsEl = document.getElementById(`${prefix}-kurangan-rows`);
+      if (!data.kurangans || data.kurangans.length === 0) {
+        kuranganRowsEl.innerHTML = `<div class="nota-empty">Tidak ada pengurangan include</div>`;
+      } else {
+        kuranganRowsEl.innerHTML = data.kurangans.map(item => {
+          const sub = item.netPrice * item.qty;
+          sumKurangan += sub;
+          return `
+            <div class="nota-line minus-line">
+              <div>
+                - ${item.name} ${item.qty > 1 ? `(${item.qty}x)` : ""}
+                <small style="display:block; font-size:0.72rem;">Awal ${formatRp(item.normalPrice * item.qty)} dipotong 20%</small>
+              </div>
+              <span>- ${formatRp(sub)}</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const grandTotal = Math.max(0, sumPaket + sumTambahan - sumKurangan);
+      const dp = Math.max(0, data.dp || 0);
+      const sisa = Math.max(0, grandTotal - dp);
+
+      document.getElementById(`${prefix}-sum-paket`).textContent = formatRp(sumPaket);
+      document.getElementById(`${prefix}-sum-tambahan`).textContent = formatRp(sumTambahan);
+      document.getElementById(`${prefix}-sum-kurangan`).textContent = "- " + formatRp(sumKurangan);
+      document.getElementById(`${prefix}-sum-grand`).textContent = formatRp(grandTotal);
+      document.getElementById(`${prefix}-sum-dp`).textContent = formatRp(dp);
+      document.getElementById(`${prefix}-sum-sisa`).textContent = formatRp(sisa);
+
+      const sisaBox = document.getElementById(`${prefix}-sisa-box`);
+      const sisaLabel = document.getElementById(`${prefix}-sisa-label`);
+      if (grandTotal > 0 && sisa === 0) {
+        sisaBox.classList.remove("unpaid");
+        sisaLabel.textContent = "STATUS: LUNAS ✅";
+      } else {
+        sisaBox.classList.add("unpaid");
+        sisaLabel.textContent = "SISA PELUNASAN";
+      }
+
+      document.getElementById(`${prefix}-nota-notes`).textContent = data.notes ? `Catatan: ${data.notes}` : "";
+    }
+
+    function renderLiveBookingNota() {
+      const data = {
+        name: document.getElementById("bk-name").value.trim() || "-",
+        date: document.getElementById("bk-date").value,
+        time: document.getElementById("bk-time").value,
+        address: document.getElementById("bk-address").value.trim() || "-",
+        pakets: getEffectivePaketsForBooking(),
+        tambahans: bkSelectedTambahans,
+        transport: Math.max(0, parseInt(document.getElementById("bk-transport").value) || 0),
+        kurangans: bkSelectedKurangans,
+        dp: Math.max(0, parseInt(document.getElementById("bk-dp").value) || 0),
+        notes: document.getElementById("bk-notes-select").value
+      };
+      renderNotaIntoElements("live", data);
+    }
+
+    function buildNotaWATextFromRecord(b) {
+      let sumPaket = 0;
+      const paketLines = (b.pakets && b.pakets.length > 0)
+        ? b.pakets.map(p => {
+            const s = p.price * p.qty;
+            sumPaket += s;
+            return `• ${p.name}${p.qty > 1 ? ` (${p.qty}x)` : ""}: ${formatRp(s)}${p.include ? `\n  _(Include: ${p.include})_` : ""}`;
+          }).join("\n")
+        : (() => {
+            sumPaket = b.total || 0;
+            return `• ${b.job}: ${formatRp(sumPaket)}${b.includeInfo ? `\n  _(Include: ${b.includeInfo})_` : ""}`;
+          })();
+
+      const transport = Math.max(0, b.transport || 0);
+      let sumTambahan = transport;
+      const addList = (b.tambahans || []).map(t => {
+        const s = t.price * t.qty;
+        sumTambahan += s;
+        return `• ${t.name}${t.qty > 1 ? ` (${t.qty}x)` : ""}: ${formatRp(s)}`;
+      });
+      if (transport > 0) addList.push(`• Biaya Transport: ${formatRp(transport)}`);
+      const tambahanLines = addList.length ? addList.join("\n") : "• Tidak ada";
+
+      let sumKurangan = 0;
+      const kurangLines = (b.kurangans || []).map(k => {
+        const s = k.netPrice * k.qty;
+        sumKurangan += s;
+        return `• ${k.name}${k.qty > 1 ? ` (${k.qty}x)` : ""} (awal ${formatRp(k.normalPrice * k.qty)}, potong 20%): -${formatRp(s)}`;
+      }).join("\n") || "• Tidak ada";
+
+      const grandTotal = Math.max(0, sumPaket + sumTambahan - sumKurangan);
+      const dp = Math.max(0, b.dp || 0);
+      const sisa = Math.max(0, grandTotal - dp);
+
+      return `✨ *NOTA PEMESANAN — NIKNA STUDIO* ✨
+Makeup • Henna Art • Wedding
+
+👤 *Nama:* ${b.name}
+📅 *Tanggal:* ${b.date ? formatDateIndo(b.date) : "-"}${b.time ? ` (${b.time} WIB)` : ""}
+📍 *Alamat:* ${b.address}
+
+*1. PAKET / LAYANAN DIAMBIL:*
+${paketLines}
+
+*2. LAYANAN TAMBAHAN / SEWA (+):*
+${tambahanLines}
+
+*3. KURANGAN / BATAL INCLUDE (-):*
+${kurangLines}
+
+----------------------------------
+💰 *TOTAL TAGIHAN:* *${formatRp(grandTotal)}*
+💳 *DP / Sudah Masuk:* ${formatRp(dp)}
+📌 *SISA PELUNASAN:* *${sisa === 0 && grandTotal > 0 ? "LUNAS ✅" : formatRp(sisa)}*
+${b.notes ? `\n📝 _Catatan: ${b.notes}_` : ""}
+
+Terima kasih sudah mempercayakan momen spesialnya bersama *NIKNA STUDIO* 🤍`;
+    }
+
+    function openNotaModal(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b || b.type === "Team") return;
+
+      renderNotaIntoElements("m", b);
+      currentModalNotaWAText = buildNotaWATextFromRecord(b);
+
+      document.getElementById("m-wa-direct-btn").href =
+        `https://wa.me/?text=${encodeURIComponent(currentModalNotaWAText)}`;
+
+      document.getElementById("m-alarm-btn").onclick = () => {
+        closeNotaModal();
+        openAlarmModal(b.id);
+      };
+
+      document.getElementById("nota-modal").classList.add("show");
+    }
+
+    function closeNotaModal() {
+      document.getElementById("nota-modal").classList.remove("show");
+    }
+
+    function copyCurrentModalNotaWA() {
+      copyTextSafe(currentModalNotaWAText, "✅ Nota disalin! Siap paste ke WA");
+    }
+
+    function saveBookingPribadi() {
+      const editId = document.getElementById("edit-booking-id").value;
+      const date = document.getElementById("bk-date").value;
+      const time = document.getElementById("bk-time").value || "05:00";
+      const name = document.getElementById("bk-name").value.trim();
+      const address = document.getElementById("bk-address").value.trim();
+      const transport = Math.max(0, parseInt(document.getElementById("bk-transport").value) || 0);
+      const dp = Math.max(0, parseInt(document.getElementById("bk-dp").value) || 0);
+      const notes = document.getElementById("bk-notes-select").value;
+      const reminderMode = document.getElementById("bk-reminder").value;
+
+      if (!date || !time || !name) {
+        showToast("⚠️ Isi Tanggal, Jam, & Nama Customer!");
+        return;
+      }
+
+      const pakets = JSON.parse(JSON.stringify(getEffectivePaketsForBooking()));
+      const tambahans = JSON.parse(JSON.stringify(bkSelectedTambahans));
+      const kurangans = JSON.parse(JSON.stringify(bkSelectedKurangans));
+
+      const sumPaket = pakets.reduce((a, b) => a + b.price * b.qty, 0);
+      const sumTambahan = tambahans.reduce((a, b) => a + b.price * b.qty, 0) + transport;
+      const sumKurangan = kurangans.reduce((a, b) => a + b.netPrice * b.qty, 0);
+      const grandTotal = Math.max(0, sumPaket + sumTambahan - sumKurangan);
+
+      const jobSummary = [
+        ...pakets.map(p => `${p.name}${p.qty > 1 ? ` (${p.qty}x)` : ""}`),
+        ...tambahans.map(t => `+ ${t.name}${t.qty > 1 ? ` (${t.qty}x)` : ""}`),
+        ...kurangans.map(k => `- ${k.name}`)
+      ].join(", ") || "Booking Layanan NIKNA STUDIO";
+
+      const includeInfo = pakets
+        .filter(p => p.include)
+        .map(p => p.include)
+        .join(" | ");
+
+      const recordId = editId || "bk-" + Date.now();
+      const record = {
+        id: recordId,
+        type: "Pribadi",
+        date,
+        time,
+        name,
+        address: address || "-",
+        job: jobSummary,
+        includeInfo,
+        pakets,
+        tambahans,
+        transport,
+        kurangans,
+        total: grandTotal,
+        dp,
+        notes,
+        reminderMode
+      };
+
+      if (editId) {
+        const idx = bookings.findIndex(b => b.id === editId);
+        if (idx !== -1) bookings[idx] = record;
+        showToast("✅ Bookingan & Nota diperbarui!");
+      } else {
+        bookings.push(record);
+        showToast("✅ Booking tersimpan & Nota terbentuk!");
+      }
+
+      if (reminderMode !== "none") {
+        triggerIPhoneCalendarAlarm(record, reminderMode);
+      }
+
+      jumpCalendarTo(date);
+      persistBookings();
+      resetBookingForm();
+      closeAllDrawers();
+      renderCalendar();
+      renderBookings();
+      renderUpcomingBanner();
+
+      openNotaModal(recordId);
+    }
+
+    function resetBookingForm() {
+      document.getElementById("edit-booking-id").value = "";
+      document.getElementById("bk-date").value = "";
+      document.getElementById("bk-time").value = "05:00";
+      document.getElementById("bk-name").value = "";
+      document.getElementById("bk-address").value = "";
+      document.getElementById("bk-paket-select").selectedIndex = 0;
+      document.getElementById("bk-qty-paket").value = 1;
+      document.getElementById("bk-qty-tambahan").value = 1;
+      document.getElementById("bk-qty-kurangan").value = 1;
+      document.getElementById("bk-custom-add-name").value = "";
+      document.getElementById("bk-custom-add-price").value = "";
+      document.getElementById("bk-custom-kurang-name").value = "";
+      document.getElementById("bk-custom-kurang-price").value = "";
+      bkSelectedPakets = [];
+      bkSelectedTambahans = [];
+      bkSelectedKurangans = [];
+      document.getElementById("bk-transport").value = 0;
+      document.getElementById("bk-dp").value = 0;
+      document.getElementById("bk-notes-select").value = "";
+      document.getElementById("bk-reminder").value = "h1_2h";
+      document.getElementById("booking-form-title").textContent = "📅 Masukin Bookingan & Nota";
+      renderBkAllLists();
+    }
+
+    function jumpCalendarTo(dateStr) {
+      const dObj = new Date(dateStr + "T00:00:00");
+      if (!isNaN(dObj)) {
+        calYear = dObj.getFullYear();
+        calMonth = dObj.getMonth();
+      }
+    }
+
+    // ==================== EDIT, LUNAS & HAPUS JADWAL ====================
+    function editRecord(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+
+      if (b.type === "Team") {
+        document.getElementById("edit-job-id").value = b.id;
+        document.getElementById("tm-date").value = b.date;
+        document.getElementById("tm-time").value = b.time;
+        document.getElementById("tm-leader").value = b.leader || "";
+        const jobSel = document.getElementById("tm-job-select");
+        if ([...jobSel.options].some(o => o.value === b.job)) {
+          jobSel.value = b.job;
+        }
+        document.getElementById("tm-role").value = b.role || "Rias";
+        toggleHennaColor();
+        if (b.hennaColor) document.getElementById("tm-henna-color").value = b.hennaColor;
+        document.getElementById("tm-tools").value = b.tools || "Bawa Alat Lengkap";
+        document.getElementById("tm-transport").value = b.transportMode || "Bareng (Titik Kumpul / Dijemput)";
+        document.getElementById("tm-dresscode-type").value = b.dcType || "Bebas / Rapi";
+        toggleDresscodeInput();
+        document.getElementById("tm-dresscode-detail").value = b.dcDetail || "";
+        document.getElementById("tm-address").value = b.address === "-" ? "" : b.address;
+        const noteSel = document.getElementById("tm-notes-select");
+        if ([...noteSel.options].some(o => o.value === b.notes)) noteSel.value = b.notes;
+        document.getElementById("tm-reminder").value = b.reminderMode || "h1_2h";
+        document.getElementById("job-form-title").textContent = "✏️ Edit Job Team";
+        openDrawer("job");
+      } else {
+        document.getElementById("edit-booking-id").value = b.id;
+        document.getElementById("bk-date").value = b.date;
+        document.getElementById("bk-time").value = b.time;
+        document.getElementById("bk-name").value = b.name || "";
+        document.getElementById("bk-address").value = b.address === "-" ? "" : b.address;
+
+        if (Array.isArray(b.pakets) && b.pakets.length > 0) {
+          bkSelectedPakets = JSON.parse(JSON.stringify(b.pakets));
+          const firstMatch = priceUtama.find(p => p.id === bkSelectedPakets[0].id);
+          if (firstMatch) document.getElementById("bk-paket-select").value = firstMatch.id;
+        } else {
+          bkSelectedPakets = [];
+          const matchedUtama = priceUtama.find(p => b.job && b.job.includes(p.name));
+          if (matchedUtama) document.getElementById("bk-paket-select").value = matchedUtama.id;
+        }
+
+        bkSelectedTambahans = Array.isArray(b.tambahans) ? JSON.parse(JSON.stringify(b.tambahans)) : [];
+        bkSelectedKurangans = Array.isArray(b.kurangans) ? JSON.parse(JSON.stringify(b.kurangans)) : [];
+        document.getElementById("bk-transport").value = b.transport || 0;
+        document.getElementById("bk-dp").value = b.dp || 0;
+
+        const noteSel = document.getElementById("bk-notes-select");
+        if ([...noteSel.options].some(o => o.value === b.notes)) noteSel.value = b.notes;
+        document.getElementById("bk-reminder").value = b.reminderMode || "h1_2h";
+        document.getElementById("booking-form-title").textContent = "✏️ Edit Bookingan & Nota";
+        openDrawer("booking");
+        renderBkAllLists();
+      }
+    }
+
+    function markLunas(id) {
+      const b = bookings.find(x => x.id === id);
+      if (!b) return;
+      b.dp = b.total;
+      persistBookings();
+      renderBookings();
+      showToast("✅ Ditandai LUNAS");
+    }
+
+    function deleteRecord(id) {
+      showConfirmDialog("Hapus Jadwal", "Hapus jadwal ini dari tanggalan?", () => {
+        bookings = bookings.filter(x => x.id !== id);
+        persistBookings();
+        renderCalendar();
+        renderBookings();
+        renderUpcomingBanner();
+        showToast("🗑️ Jadwal dihapus");
+      });
+    }
+
+    function purgePastBookings() {
+      const todayISO = toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+      const pastCount = bookings.filter(b => b.date < todayISO).length;
+      if (pastCount === 0) {
+        showToast("✅ Tidak ada jadwal berlalu untuk dihapus");
+        return;
+      }
+      showConfirmDialog("Hapus Jadwal Berlalu", `Hapus permanen ${pastCount} jadwal yang tanggalnya sudah lewat?`, () => {
+        bookings = bookings.filter(b => b.date >= todayISO);
+        persistBookings();
+        renderCalendar();
+        renderBookings();
+        renderUpcomingBanner();
+        showToast(`🧹 ${pastCount} jadwal berlalu dihapus`);
+      });
+    }
+
+    function setBookingFilter(filter, btn) {
+      currentBookingFilter = filter;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderBookings();
+    }
+
+    function renderBookings() {
+      const todayISO = toISODate(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+      const upcomingList = bookings.filter(b => b.date >= todayISO);
+      const pastList = bookings.filter(b => b.date < todayISO);
+
+      document.getElementById("count-all").textContent = upcomingList.length;
+      document.getElementById("count-pribadi").textContent = upcomingList.filter(b => b.type === "Pribadi").length;
+      document.getElementById("count-team").textContent = upcomingList.filter(b => b.type === "Team").length;
+      const countPastEl = document.getElementById("count-past");
+      if (countPastEl) countPastEl.textContent = pastList.length;
+
+      const listTitleEl = document.getElementById("list-card-title");
+      const hintEl = document.getElementById("selected-date-hint");
+      const clearBtn = document.getElementById("clear-date-filter-btn");
+
+      if (selectedCalendarDate) {
+        listTitleEl.textContent = `📋 Jadwal ${formatDateIndo(selectedCalendarDate)}`;
+        hintEl.textContent = "Menampilkan jadwal khusus tanggal yang dipilih di kalender.";
+        clearBtn.style.display = "inline-flex";
+      } else if (currentBookingFilter === "arsip_berlalu") {
+        listTitleEl.textContent = "🗂️ Arsip Jadwal yang Sudah Berlalu";
+        hintEl.textContent = "Jadwal yang sudah lewat disembunyikan otomatis dari daftar utama.";
+        clearBtn.style.display = "none";
+      } else {
+        listTitleEl.textContent = "📋 Daftar Jadwal yang Akan Datang";
+        hintEl.textContent = "Jadwal yang sudah berlalu otomatis disembunyikan. Ketuk tanggal di kalender untuk filter tanggal.";
+        clearBtn.style.display = "none";
+      }
+
+      const keyword = document.getElementById("bk-search").value.toLowerCase().trim();
+      const filtered = bookings
+        .filter(b => {
+          const isPast = b.date < todayISO;
+
+          if (selectedCalendarDate) {
+            if (b.date !== selectedCalendarDate) return false;
+          } else {
+            if (currentBookingFilter === "arsip_berlalu") {
+              if (!isPast) return false;
+            } else {
+              if (isPast) return false;
+            }
+          }
+
+          if (currentBookingFilter === "Pribadi" && b.type !== "Pribadi") return false;
+          if (currentBookingFilter === "Team" && b.type !== "Team") return false;
+          if (currentBookingFilter === "belum_lunas") {
+            if (b.type === "Team") return false;
+            if ((b.total - b.dp) <= 0) return false;
+          }
+          if (keyword) {
+            const hay = `${b.name} ${b.leader || ""} ${b.address} ${b.job} ${b.includeInfo || ""} ${b.role || ""} ${b.hennaColor || ""} ${b.dresscode || ""} ${b.date}`.toLowerCase();
+            if (!hay.includes(keyword)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (currentBookingFilter === "arsip_berlalu" && !selectedCalendarDate) {
+            return `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`);
+          }
+          return `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
+        });
+
+      const listEl = document.getElementById("booking-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="nota-empty" style="text-align:center; padding: 20px;">${currentBookingFilter === "arsip_berlalu" ? "Tidak ada arsip jadwal berlalu." : "Belum ada jadwal yang akan datang di tampilan ini."}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(b => {
+        const isTeam = b.type === "Team";
+        const isPast = b.date < todayISO;
+        const sisa = !isTeam ? Math.max(0, (b.total || 0) - (b.dp || 0)) : 0;
+        const isLunas = !isTeam && b.total > 0 && sisa === 0;
+        const wakeTime = subtractMinutesFromTime(b.time, 90);
+
+        const teamDetailsHTML = isTeam ? `
+          <div class="team-chips">
+            <span class="info-chip">✨ ${b.role}</span>
+            ${b.hennaColor ? `<span class="info-chip">🌿 Warna: ${b.hennaColor}</span>` : ""}
+            <span class="info-chip">${b.tools}</span>
+            <span class="info-chip">${b.transportMode}</span>
+            <span class="info-chip">👗 ${b.dresscode}</span>
+          </div>
+        ` : "";
+
+        const includeHTML = (!isTeam && b.includeInfo)
+          ? `<div class="booking-include-tag"><strong>📋 Include:</strong> ${b.includeInfo}</div>`
+          : "";
+
+        const paymentTagHTML = (!isTeam && b.total > 0)
+          ? `<span class="tag ${isLunas ? 'tag-lunas' : 'tag-dp'}">${isLunas ? '✅ Lunas' : `Sisa ${formatRp(sisa)}`}</span>`
+          : "";
+
+        const footerLeftHTML = isTeam
+          ? `<div style="font-size: 0.79rem; color: var(--team-dark); font-weight: 600;">⏰ Saran Alarm Bangun: ${wakeTime} WIB</div>`
+          : `<div style="font-size: 0.82rem;">${b.total > 0 ? `Total: <strong>${formatRp(b.total)}</strong> &bull; DP: <strong>${formatRp(b.dp)}</strong>` : '<span style="color:var(--text-muted);">Nominal belum diisi</span>'}</div>`;
+
+        return `
+          <div class="booking-item ${isTeam ? 'team' : ''} ${isPast ? 'past-item' : ''}">
+            <div class="booking-top">
+              <span class="booking-date-badge">📅 ${formatDateIndo(b.date)} &bull; ⏰ ${b.time}</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${isPast ? '<span class="tag" style="background:#edf2f7; color:#4a5568;">Selesai</span>' : ''}
+                <span class="tag ${isTeam ? 'tag-team' : 'tag-pribadi'}">
+                  ${isTeam ? '👥 Job Team' : '📅 Bookingan'}
+                </span>
+                ${paymentTagHTML}
+              </div>
+            </div>
+
+            <div>
+              <h4 style="font-size: 1.02rem; margin-bottom: 3px;">
+                ${isTeam ? `Ikut: ${b.leader}` : b.name}
+              </h4>
+              <div class="booking-meta-text">
+                <div>💼 <strong>Job:</strong> ${b.job}</div>
+                <div>📍 <strong>Alamat:</strong> ${b.address}</div>
+                ${b.notes ? `<div>📝 <strong>Catatan:</strong> ${b.notes}</div>` : ""}
+              </div>
+              ${includeHTML}
+              ${teamDetailsHTML}
+            </div>
+
+            <div class="booking-footer">
+              ${footerLeftHTML}
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${!isTeam ? `<button type="button" class="btn btn-sm btn-accent-soft" onclick="openNotaModal('${b.id}')">🧾 Nota</button>` : ""}
+                <button type="button" class="btn btn-sm btn-warning-soft" onclick="openAlarmModal('${b.id}')">🔔 Alarm</button>
+                ${!isTeam && !isLunas && b.total > 0 ? `<button type="button" class="btn btn-sm btn-success" onclick="markLunas('${b.id}')">✓ Lunas</button>` : ""}
+                <button type="button" class="btn btn-sm btn-soft" onclick="editRecord('${b.id}')">✏️</button>
+                <button type="button" class="btn btn-sm btn-danger-soft" onclick="deleteRecord('${b.id}')">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== INISIALISASI DROPDOWN PAKET & HARGA ====================
+    function populateGroupedUtamaSelect(selectEl) {
+      selectEl.innerHTML = "";
+      const groups = {};
+      priceUtama.forEach(item => {
+        if (!groups[item.category]) groups[item.category] = [];
+        groups[item.category].push(item);
+      });
+
+      Object.keys(groups).forEach(cat => {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = cat;
+        groups[cat].forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item.id;
+          opt.textContent = `${item.name} — ${formatRp(item.price)}`;
+          optgroup.appendChild(opt);
+        });
+        selectEl.appendChild(optgroup);
+      });
+    }
+
+    function populateTambahanSelect(selectEl) {
+      selectEl.innerHTML = "";
+      priceTambahan.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = `${item.name} — ${formatRp(item.price)}`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function initSelectOptions() {
+      populateGroupedUtamaSelect(document.getElementById("bk-paket-select"));
+      populateTambahanSelect(document.getElementById("bk-tambahan-select"));
+
+      const selectKurangan = document.getElementById("bk-kurangan-select");
+      selectKurangan.innerHTML = "";
+      priceKurangan.forEach(item => {
+        const netDeduct = Math.round(item.normalPrice * 0.8);
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = `${item.name} (Awal ${formatRp(item.normalPrice)} → Potong ${formatRp(netDeduct)})`;
+        selectKurangan.appendChild(opt);
+      });
+    }
+
+    // ==================== STARTUP ====================
+    loadPriceLists();
+    initSelectOptions();
+    renderPricelistView();
+    renderBkAllLists();
+    renderCalendar();
+    renderBookings();
+    renderUpcomingBanner();
+    loadFromGoogleSheets(true);
+  </script>
+</body>
+</html>
